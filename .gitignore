@@ -1,0 +1,25 @@
+# Dependencies & Build Artifacts
+node_modules/
+dist/
+
+# Excluded per repository scope
+presentation/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz

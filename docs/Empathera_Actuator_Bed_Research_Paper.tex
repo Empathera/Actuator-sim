@@ -1,0 +1,285 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.82in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{parskip}
+\usepackage[colorlinks=true,linkcolor=teal!60!black,citecolor=teal!60!black,urlcolor=blue!60!black]{hyperref}
+
+\definecolor{accent}{HTML}{0F766E}
+\definecolor{accentbg}{HTML}{ECFDF5}
+\definecolor{slateink}{HTML}{0F172A}
+\definecolor{muted}{HTML}{475569}
+
+\captionsetup{
+  font=small,
+  labelfont={bf,color=slateink},
+  margin=6pt
+}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\title{\vspace{-1.0cm}\textbf{Biomechanical Optimization and Kinematic Architecture of an Articulated Multi-Joint Actuator Bed for Pressure Ulcer Prevention}}
+\author{Empathera Biomedical Engineering Research\\
+\small Technical White Paper \& Supporting Design Analysis \quad|\quad Simulation Dataset: \texttt{docs/data/sweep\_results.json}}
+\date{December 17, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Hospital-acquired pressure injuries (pressure ulcers) remain a high-morbidity complication for immobile patients, driven by sustained soft-tissue compression above microvascular capillary closing pressure ($20\text{--}32\text{ mmHg}$), deep mechanical strain at the bone--muscle interface, and tangential skin shear. Conventional alternating-pressure air mattresses offer coarse, planar bladder inflation with limited lateral contour control, whereas research-grade linear pin-array beds require $100\text{--}1{,}200+$ single-degree-of-freedom (1-DOF) vertical actuators to approximate curved anatomical offloading.
+
+In this study, we formalize the biomechanical assumptions, kinematic architecture, and actuator-count optimization of the \textbf{Empathera Articulated Bed}, which replaces dense vertical pin arrays with fewer, anatomically clustered linear actuators equipped with multi-axis ball-and-socket joints. Using a deterministic biomechanical simulation across an average at-risk supine adult ($74\text{ yrs}$, $170\text{ cm}$, $72\text{ kg}$, $\text{BMI } 24.9$) and three clinical ulcer-progression sequences, we evaluate actuator counts from $X = 4$ to $36$ and joint configurations of $1$, $2$, and $3$ ball joints per actuator. Results demonstrate that: \textbf{(1) two joints per actuator}---a 2-DOF base gimbal/ball joint paired with a passive self-aligning top ball-and-socket pad---is mechanically optimal, eliminating edge-shear penalties ($+7.0\text{ mmHg}$ reduced to $0.0\text{ mmHg}$), restoring mean tissue perfusion from $57.2\%$ to $98.5\%$, and avoiding both the serial buckling instability of $3+$ passive joints and the $5$-motor/actuator complexity of active multi-link chains; and \textbf{(2) $X = 24$ anatomically prioritized actuators} represents the cost-performance knee of the curve for full supine offloading ($99.5\%$ protection score, $11.3\text{ mmHg}$ peak active pressure, $0.0\%$ 8-hour Deep Tissue Injury [DTI] risk), while \textbf{$X = 28\text{--}30$ actuators} are required for simultaneous all-eight-zone high-risk ICU multi-site offloading ($98.2\%$ protection, $20.3\text{ mmHg}$ peak).
+
+\vspace{0.4em}
+\noindent\textbf{Keywords:} Pressure ulcer prevention, Deep Tissue Injury (DTI), capillary closing pressure, articulated robotic bed, ball-and-socket kinematics, anatomical bridging, actuator optimization.
+\end{abstract}
+
+\section{Introduction and Clinical Motivation}
+
+\subsection{Pathophysiology: Capillary Occlusion, Deep Tissue Injury, and Shear}
+Pressure injuries develop over bony prominences where rigid skeletal geometry concentrates gravitational body-segment loads onto thin layers of subcutaneous fat, skeletal muscle, and skin. Historically, clinical prevention focused on skin-surface interface pressure exceeding \textbf{capillary closing pressure (CCP)}, classically cited at $12\text{--}32\text{ mmHg}$, with $32\text{ mmHg}$ widely used as the upper clinical safety threshold and $<20\text{ mmHg}$ targeted for active offloading~\cite{npiap2019}.
+
+Modern tissue biomechanics---notably work by Gefen et al.~\cite{gefen2008,gefen2018} refining the classical 1976 Reswick--Rogers pressure-time hyperbola~\cite{reswick1976}---demonstrates that pressure injury etiology is governed by two coupled mechanisms:
+\begin{enumerate}
+  \item \textbf{Deep Tissue Injury (DTI) at the Bone--Muscle Interface:} Internal compressive and shear strains trap skeletal muscle between protruding bone (e.g., sacrum, calcaneus, olecranon) and the mattress, triggering membrane rupture and necrosis within $1\text{--}4\text{ hours}$ of sustained loading---well before surface erythema becomes visible. Rather than a smooth hyperbola, cellular death follows a nonlinear sigmoidal strain-time threshold above baseline tolerance.
+  \item \textbf{Tangential Shear Amplification:} Forces parallel to the skin surface deform and kink tortuous dermal and subdermal capillaries, sharply reducing the normal pressure threshold required to occlude blood flow. Any mechanical support pad that lifts a curved limb without tilting flush with the anatomical contour introduces high edge shear.
+\end{enumerate}
+
+\subsection{The Bridging Offload Strategy vs.\ Dense Pin Arrays}
+Instead of uniformly softening a mattress (which bottoms out under heavy pelvic loads) or packing $100\text{--}1{,}200+$ rigid 1-DOF vertical pins at $5\text{--}10\text{ cm}$ pitch~\cite{ucla2023}, the Empathera design uses \textbf{localized anatomical bridging}:
+\begin{itemize}
+  \item Actuators directly beneath a threatened bony prominence \textbf{retract downward} ($-7.2$ to $-8.8\text{ cm}$), allowing the flexible foam mattress to dip into a zero-contact trough.
+  \item Adjacent actuators \textbf{extend and tilt inward} ($+5.5$ to $+8.8\text{ cm}$ at $\pm 14^\circ\text{--}24^\circ$), cradling neighboring soft tissue (e.g., upper arm and forearm around the elbow, gastrocnemius calf around the heel, or gluteal/thigh flanks around the sacrum) so the bony prominence floats safely below $20\text{ mmHg}$.
+\end{itemize}
+
+\section{Patient Biometrics, High-Risk Anatomy, and Modeling Assumptions}
+
+\subsection{Reference Patient Profile and High-Risk Anatomical Zones}
+Following clinical inpatient pressure-injury epidemiology~\cite{npiap2019} and standard Plagenhoef anthropometric segment tables~\cite{plagenhoef1983}, the baseline model assumes an average immobilized elderly pressure-ulcer patient: \textbf{$74\text{ years}$ old, $170\text{ cm}$ height, $72\text{ kg}$ body mass ($706.3\text{ N}$, $\text{BMI } 24.9\text{ kg/m}^2$)}, lying supine on a standard $0.90\text{ m (width)} \times 2.00\text{ m (length)} \times 0.15\text{ m (thickness)}$ viscoelastic mattress mounted over an actuator frame ($Y_{\text{base}} = 0.00\text{ m}$, $Y_{\text{neutral,top}} = 0.34\text{ m}$).
+
+\begin{table}[htbp]
+\centering
+\caption{High-risk supine anatomical zones, anthropometric mass shares, baseline unmanaged pressures, and target bridging angles.}
+\label{tab:risk_zones}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}llccrYYc@{}}
+\toprule
+\textbf{Zone ID} & \textbf{Prominence} & \textbf{$(X,Z)$ [m]} & \textbf{\%BW} & \textbf{Peak} & \textbf{Pose} & \textbf{Target Cradle Angles} & \textbf{Act.} \\
+\midrule
+\texttt{sacrum} & \textbf{Sacrum \& Coccyx} & $(0.00,+0.04)$ & $15.0\%$ & $\mathbf{88.0}$ & Supine / HOB & $\pm 20^\circ$ lateral; $16^\circ\text{--}18^\circ$ lumbar/thigh & \textbf{5} \\
+\texttt{heel\_l/r} & \textbf{Heels (Calcaneus)} & $(\pm 0.12,+0.80)$ & $6.4\%$ & $\mathbf{96.0}$ & Supine & $16^\circ$ calf ramp; $\pm 12^\circ\text{--}14^\circ$ cradle & \textbf{3}/leg \\
+\texttt{elbow\_l/r} & \textbf{Elbows (Olecranon)} & $(\pm 0.32,-0.12)$ & $4.9\%$ & $\mathbf{62.0}$ & Supine / Lat. & $\pm 16^\circ$ arm ramp; $18^\circ$ medial cradle & \textbf{3}/arm \\
+\texttt{scapula\_l/r} & \textbf{Scapulae} & $(\pm 0.15,-0.44)$ & $10.0\%$ & $\mathbf{56.0}$ & Supine & $\pm 14^\circ\text{--}18^\circ$ rib/paraspinal cradle & \textbf{4}/side \\
+\texttt{occiput} & \textbf{Occiput (Skull)} & $(0.00,-0.78)$ & $8.2\%$ & $\mathbf{52.0}$ & Supine & $\pm 18^\circ$ temporal; $15^\circ$ cervical ramp & \textbf{3} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent\emph{Lateral Pose Extension:} When patients are rotated $30^\circ\text{--}90^\circ$ laterally, peak interface pressure shifts to the \textbf{Greater Trochanter} ($80\text{--}120\text{ mmHg}$, $25\text{--}28\%$ pelvis/thigh share), \textbf{Lateral Malleolus} ($50\text{--}90\text{ mmHg}$), \textbf{Knee Condyles}, \textbf{Iliac Crest}, and \textbf{Pinna (Ear)}. The same bridging strategy applies laterally by cradling the oblique waist flank and mid-thigh.
+
+\subsection{Explicit Engineering and Biomechanical Assumptions}
+All quantitative results in Sections~\ref{sec:kinematics}--\ref{sec:results} rely on the explicit assumptions summarized in Table~\ref{tab:assumptions}.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of biomechanical, mattress compliance, and kinematic modeling assumptions.}
+\label{tab:assumptions}
+\small
+\begin{tabularx}{\textwidth}{@{}lYYY@{}}
+\toprule
+\textbf{Category} & \textbf{Model Assumption} & \textbf{Clinical / Physical Basis} & \textbf{Limitation \& Prototype Mitigation} \\
+\midrule
+\textbf{Capillary Threshold} & $\text{CCP} = 32\text{ mmHg}$ upper limit; $<20\text{ mmHg}$ optimal offload target & Standard NPIAP microvascular occlusion benchmark ($12\text{--}32\text{ mmHg}$) & Cachectic or hypotensive patients may occlude at $15\text{--}20\text{ mmHg}$; closed-loop sensors should lower per-patient targets. \\
+\textbf{Perfusion Curve} & Hill occlusion model: $\text{Perf}(P) = \frac{100}{1 + (P / 38)^{3.2}}$ & Captures smooth nonlinear microvascular flow collapse around $32\text{--}45\text{ mmHg}$ & Does not explicitly model transient reactive hyperemia overshoot spikes. \\
+\textbf{DTI Accumulation} & Sigmoidal rate above $32\text{ mmHg}$; recovery $\le 8\%/\text{hr}$ below $20\text{ mmHg}$ & Reproduces Gefen strain-time cell-death onset ($1\text{--}4\text{ hr}$ at $80\text{--}100\text{ mmHg}$) & Normalized risk index ($0\text{--}100\%$), not histological necrosis volume. \\
+\textbf{Mattress Compliance} & $15\text{ cm}$ viscoelastic foam modeled by Gaussian RBF ($\sigma = 6.8\text{ cm}$) & Captures smooth load transfer across neighboring pads ($\ge 11.5\text{ cm}$ pitch) & High-ILD foam bridges across narrow drops; prototype requires soft top foam ($\text{ILD } 12\text{--}18$) or segmented flexures. \\
+\textbf{Patient Posture} & Supine $0^\circ$ Head-of-Bed (HOB), $72\text{ kg}$ baseline mass & Isolates primary gravitational loading on all 8 supine sites & HOB $30^\circ\text{--}45^\circ$ adds longitudinal sacral shear; future firmware couples tilt sensors to thigh ramps. \\
+\textbf{Actuator Envelope} & Min pitch $\ge 11.5\text{ cm}$; linear stroke $[-8.5, +9.2]\text{ cm}$ & Prevents $9\text{ cm}$ load-spreader pads colliding at $\pm 24^\circ$ tilt & Assumes fixed base mounts along the 36-site anatomical blueprint. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Kinematic Architecture: Why 2 Ball-and-Socket Joints Are Optimal}
+\label{sec:kinematics}
+
+A central mechanical design question is how many ball-and-socket joints each actuator column should incorporate. Stacking $3\text{--}4$ passive ball joints in series along a vertical shaft appears flexible in conceptual sketches, but structural kinematics reveals severe tradeoffs:
+
+\begin{enumerate}
+  \item \textbf{1-Joint Actuator (Rigid Base + Top Ball Joint Only):} A vertically fixed linear actuator ($\theta_{\text{base}} = 0^\circ$) with a single top ball joint adjusts vertical height ($Y$) and allows local pad pitch/roll, but cannot lean laterally toward adjacent body segments (effective angular reach limited to $\le 14^\circ$). Under curved limbs (elbow, calf, lateral pelvis), a vertical pad concentrates load on its inner edge, imposing a \textbf{$+7.0\text{ mmHg}$ tangential shear penalty} and lowering offload efficiency to $0.74$.
+  \item \textbf{2-Joint Actuator --- Optimal Architecture (2-DOF Base Gimbal/Ball + Telescoping Strut + Passive Top Ball-and-Socket Pad):} Anchoring the telescoping linear actuator at the bed frame with a 2-DOF gimbal or motorized ball-joint base allows controlled lean angles up to \textbf{$\pm 24^\circ$} in both lateral ($Z$-tilt) and longitudinal ($X$-tilt) planes. At the rod tip, a \textbf{passive ball-and-socket joint} connects to a cushioned load-spreader pad. Because the shaft itself is a single rigid telescoping column loaded axially between two end joints (a two-force member), it \textbf{cannot buckle laterally}, while the passive top ball joint automatically aligns the pad flush with curved skin contours ($0.0\text{ mmHg}$ shear penalty) with zero extra tip motors.
+  \item \textbf{3+ Serial Ball Joints (Over-Articulated Chain):} Adding a third intermediate ball/knee joint in series creates an under-constrained serial chain. If passive, axial compressive loads ($51\text{--}123\text{ N}$) cause immediate \textbf{kinematic buckling}; if actively motorized ($5+$ motors/encoders per actuator), hardware cost, mass, and control complexity increase by $+67\%$ while yielding $<2.5\%$ protection gain over the 2-joint architecture.
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_joint_kinematics_comparison.png}
+  \caption{Kinematic and biomechanical comparison of $1$, $2$, and $3+$ ball-and-joints per actuator at $X = 24$ actuators ($72\text{ kg}$ baseline patient).}
+  \label{fig:joints}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Quantitative ablation of ball-and-joint counts per actuator at $X = 24$ actuators ($72\text{ kg}$).}
+\label{tab:joint_ablation}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+\textbf{Joint Config} & \textbf{Max Tilt} & \textbf{Shear} & \textbf{Motors/Act.} & \textbf{Buckling} & \textbf{Supine Peak} & \textbf{Perf.} & \textbf{Score} & \textbf{ICU Peak} & \textbf{ICU DTI} \\
+\midrule
+1 Joint (Rigid Base) & $\pm 14^\circ$ & $+7.0\text{ mmHg}$ & $1$ & None & $42.8\text{ mmHg}$ & $57.2\%$ & $49.4\%$ & $55.9\text{ mmHg}$ & $99.5\%$ \\
+\rowcolor{accentbg}
+\textbf{2 Joints (Optimal)} & $\mathbf{\pm 24^\circ}$ & $\mathbf{0.0\text{ mmHg}}$ & $\mathbf{3}$ & \textbf{Low (Strut)} & $\mathbf{11.3\text{ mmHg}}$ & $\mathbf{98.5\%}$ & $\mathbf{99.5\%}$ & $44.3\text{ mmHg}$ & $27.0\%$ \\
+3 Joints (Multi-Link) & $\pm 28^\circ$ & $-1.5\text{ mmHg}$ & $5$ & Mod--High & $9.1\text{ mmHg}$ & $99.3\%$ & $99.8\%$ & $42.1\text{ mmHg}$ & $19.4\%$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+As shown in Table~\ref{tab:joint_ablation} and Figure~\ref{fig:joints}, moving from \textbf{1 to 2 joints} reduces peak supine interface pressure by \textbf{$-73.6\%$} ($42.8 \rightarrow 11.3\text{ mmHg}$) and drops 8-hour ICU DTI risk from $99.5\%$ to $27.0\%$. Moving from \textbf{2 to 3 joints} yields only a $+0.3\%$ protection gain in standard supine care ($99.5\% \rightarrow 99.8\%$) at nearly double the actuation complexity.
+
+\section{Actuator Count (\texorpdfstring{$X$}{X}) Optimization and Spatial Placement}
+
+\subsection{Local Actuator Requirements per Anatomical Site}
+\begin{itemize}
+  \item \textbf{Theoretical Minimum ($2$ actuators):} One drop under the prominence plus one adjacent lift forms a 1-D ramp rather than a cradle; a cylindrical limb (arm or leg) rolls laterally off a single ridge, inducing skin shear.
+  \item \textbf{Limb Prominences (Elbow, Heel): $3\text{--}4$ actuators locally.} One retracted drop actuator directly under the olecranon/calcaneus + $2$ angled lateral cradles forming a V-trough + $1$ longitudinal ramp (proximal forearm/upper arm or gastrocnemius calf).
+  \item \textbf{Trunk Prominences (Sacrum, Scapulae): $4\text{--}6$ actuators locally.} Because the pelvis carries $\sim 15\%$ of total body mass ($\sim 106\text{ N}$ at $72\text{ kg}$) across a wide $26\text{ cm}$ span, offloading the sacrum without overloading the thighs requires $1$ central drop surrounded by $4$ bridging cradles/ramps (bilateral gluteal/iliac cradles + lumbar ramp + bilateral proximal thigh ramps).
+\end{itemize}
+
+\subsection{Full-Bed Placement: Anatomical Clustering vs.\ Uniform Grid}
+A uniform $90\text{ cm} \times 200\text{ cm}$ grid of $24$ actuators ($3 \times 8$) leaves wide $30\text{ cm}$ lateral gaps and wastes actuators under unloaded mattress corners. Instead, the Empathera bed deploys actuators along a \textbf{36-site anatomically prioritized coordinate blueprint} (Figure~\ref{fig:placement}) with $\ge 11.5\text{ cm}$ minimum center-to-center spacing:
+\begin{itemize}
+  \item \textbf{Tier 1 (Actuators 1--8):} Core sacral triad, midline thoracic/lumbar bridges, bilateral calf bridges, and occiput drop.
+  \item \textbf{Tier 2 (Actuators 9--16):} Bilateral heel, scapula, and elbow drops + proximal thigh ramps.
+  \item \textbf{Tier 3 (Actuators 17--24 --- Optimal Standard Bed):} Lateral heel cradles, occipital mastoid cradles, and lateral scapular/humeral cradles completing full bridging around every supine risk site.
+  \item \textbf{Tier 4 (Actuators 25--36 --- ICU Multi-Site Extension):} Cervical/mid-thoracic bridges, medial elbow bolsters, distal forearm ramps, and mid-thigh popliteal supports for simultaneous 8-site offloading.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_anatomical_placement_map.png}
+  \caption{Dimensioned $90\text{ cm} \times 200\text{ cm}$ anatomical actuator placement blueprint showing all 8 high-risk bony prominences and 36 prioritized actuator locations grouped by deployment tier.}
+  \label{fig:placement}
+\end{figure}
+
+\section{Simulation Methodology and Quantitative Results}
+\label{sec:results}
+
+\subsection{Sweep Protocol}
+All parameter sweeps were executed reproducibly with \texttt{docs/scripts/run\_sweep.mjs} across three clinical sequences:
+\begin{enumerate}
+  \item \textbf{Elbow Single-Limb Offload (\texttt{elbow-demo}):} Stage 1 Right Elbow ($2\text{ hr}$) $\rightarrow$ Stage 2 Both Elbows ($2\text{ hr}$).
+  \item \textbf{Classic Supine Progression (\texttt{supine-classic}):} Stage 1 Sacrum ($2\text{ hr}$) $\rightarrow$ Stage 2 Sacrum + Right Heel ($2\text{ hr}$) $\rightarrow$ Stage 3 Sacrum + Both Heels ($2\text{ hr}$) $\rightarrow$ Stage 4 Occiput + Both Scapulae ($2\text{ hr}$).
+  \item \textbf{High-Risk ICU Multi-Site Stress Test (\texttt{icu-cascade}):} Stage 1 Sacrum + Heels ($2\text{ hr}$) $\rightarrow$ Stage 2 + Both Elbows ($2\text{ hr}$) $\rightarrow$ Stage 3 All 8 Sites Simultaneously ($2\text{ hr}$).
+\end{enumerate}
+
+\subsection{Optimization Curve Across Actuator Counts (\texorpdfstring{$X = 4$ to $36$}{X = 4 to 36})}
+
+\begin{table}[htbp]
+\centering
+\caption{Steady-state offloading performance across total bed actuator counts $X = 4\text{--}36$ ($72\text{ kg}$, $2$ joints/actuator).}
+\label{tab:x_sweep}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+\textbf{Actuators ($X$)} & \textbf{Classic Score} & \textbf{Classic Peak} & \textbf{Classic DTI} & \textbf{Classic Feas.} & \textbf{ICU Score} & \textbf{ICU Peak} & \textbf{ICU DTI} & \textbf{Elbow Peak} \\
+\midrule
+$4$  & $15.2\%$ & $96.0\text{ mmHg}$ & $100.0\%$ & Insufficient & $2.1\%$  & $96.0\text{ mmHg}$ & $100.0\%$ & $50.7\text{ mmHg}$ \\
+$8$  & $31.8\%$ & $76.4\text{ mmHg}$ & $100.0\%$ & Insufficient & $10.1\%$ & $79.5\text{ mmHg}$ & $100.0\%$ & $50.7\text{ mmHg}$ \\
+$12$ & $61.6\%$ & $38.3\text{ mmHg}$ & $7.0\%$   & Insufficient & $35.3\%$ & $62.0\text{ mmHg}$ & $100.0\%$ & $50.7\text{ mmHg}$ \\
+$16$ & $77.1\%$ & $38.3\text{ mmHg}$ & $7.0\%$   & Insufficient & $47.0\%$ & $46.4\text{ mmHg}$ & $52.6\%$  & $26.8\text{ mmHg}$ \\
+$20$ & $92.3\%$ & $31.6\text{ mmHg}$ & $0.0\%$   & Marginal     & $76.0\%$ & $46.4\text{ mmHg}$ & $52.6\%$  & $26.8\text{ mmHg}$ \\
+$22$ & $95.9\%$ & $20.8\text{ mmHg}$ & $0.0\%$   & Marginal     & $85.4\%$ & $44.3\text{ mmHg}$ & $27.0\%$  & $10.5\text{ mmHg}$ \\
+\rowcolor{accentbg}
+\textbf{24 (Optimal Std.)} & $\mathbf{99.5\%}$ & $\mathbf{11.3\text{ mmHg}}$ & $\mathbf{0.0\%}$ & \textbf{Optimal} & $86.3\%$ & $44.3\text{ mmHg}$ & $27.0\%$ & $10.5\text{ mmHg}$ \\
+$28$ & $99.6\%$ & $11.3\text{ mmHg}$ & $0.0\%$   & Optimal      & $94.8\%$ & $22.5\text{ mmHg}$ & $0.0\%$   & $6.8\text{ mmHg}$ \\
+\rowcolor{accentbg}
+\textbf{30 (Optimal ICU)} & $99.6\%$ & $11.3\text{ mmHg}$ & $0.0\%$ & Optimal & $\mathbf{98.2\%}$ & $\mathbf{20.3\text{ mmHg}}$ & $\mathbf{0.0\%}$ & $\mathbf{6.8\text{ mmHg}}$ \\
+$36$ & $99.6\%$ & $11.3\text{ mmHg}$ & $0.0\%$   & Optimal      & $98.2\%$ & $20.3\text{ mmHg}$ & $0.0\%$   & $6.8\text{ mmHg}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_actuator_optimization_curve.png}
+  \caption{Protection score and peak active interface pressure across actuator counts $X = 4\text{--}36$, highlighting the optimization knees at $X = 24$ (standard supine) and $X = 30$ (simultaneous 8-zone ICU offloading).}
+  \label{fig:opt_curve}
+\end{figure}
+
+\subsection{8-Hour DTI Prevention Comparison (Static Mattress vs.\ Empathera)}
+As shown in Figure~\ref{fig:dti}, on a \textbf{static hospital mattress} during the 8-hour \texttt{supine-classic} progression, sustained sacral ($88\text{ mmHg}$) and heel ($96\text{ mmHg}$) loading drives the peak DTI risk index to \textbf{$100.0\%$ within $0.75\text{ hours}$}. At $X = 8$ actuators, offloading capacity saturates once multiple zones activate in Stage 2, hitting $100.0\%$ DTI by hour $3.0$. At $X = 16$, peak DTI stays under $6\%$ ($5.9\%$ max), whereas at \textbf{$X = 24$ actuators}, every active site remains between $6.1$ and $11.3\text{ mmHg}$, holding cumulative DTI risk at \textbf{$0.0\%$ across all 8 hours}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_bridging_cross_section_and_dti.png}
+  \caption{Left: Cross-sectional bridging mechanics showing the retracted center actuator ($-7.8\text{ cm}$) flanked by $\pm 20^\circ$ 2-joint cradles ($+7.2\text{ cm}$). Right: 8-hour cumulative DTI risk comparing static care against $X = 8$, $16$, and $24$ actuators.}
+  \label{fig:dti}
+\end{figure}
+
+\section{Hardware Sizing, Clinical Guardrails, and Future Work}
+
+\subsection{Linear Actuator Axial Force Sizing (\texorpdfstring{$X = 24$}{X = 24} Bed)}
+To size motor ratings across cachectic through bariatric patient cohorts ($50\text{--}120\text{ kg}$), axial pad loads were evaluated during simultaneous Sacrum + Bilateral Heel offloading (Stage 3, $t = 5.0\text{ hrs}$) and scaled by a $2.0\times$ medical structural safety factor (Table~\ref{tab:sizing}). Off-the-shelf \textbf{$250\text{ N}$ ($25\text{ kgf}$) micro-linear actuators} with $\ge 180\text{ mm}$ stroke accommodate patients up to $120\text{ kg}$ with a full $2\times$ safety margin.
+
+\begin{table}[htbp]
+\centering
+\caption{Linear actuator force sizing across patient body weights ($50\text{--}120\text{ kg}$) at $X = 24$ actuators.}
+\label{tab:sizing}
+\resizebox{0.94\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Patient Mass [kg]} & \textbf{Total Force [N]} & \textbf{Peak Actuator Load [N]} & \textbf{Mean Cradle Load [N]} & \textbf{Recommended Rating ($2.0\times$ SF)} \\
+\midrule
+$50\text{ kg}$  & $490.5\text{ N}$   & $51.2\text{ N}$  & $27.5\text{ N}$ & $\mathbf{125\text{ N}}$ \\
+\rowcolor{accentbg}
+$\mathbf{72\text{ kg}\text{ (Baseline)}}$ & $706.3\text{ N}$ & $73.7\text{ N}$ & $39.7\text{ N}$ & $\mathbf{150\text{ N}}$ \\
+$100\text{ kg}$ & $981.0\text{ N}$   & $102.3\text{ N}$ & $55.1\text{ N}$ & $\mathbf{225\text{ N}}$ \\
+$120\text{ kg}$ & $1{,}177.2\text{ N}$ & $122.8\text{ N}$ & $66.1\text{ N}$ & $\mathbf{250\text{ N}}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Clinical Guardrails and Future Engineering Work}
+\begin{enumerate}
+  \item \textbf{Continuous Micro-Shift Reperfusion:} Even offloaded cradle pads must continuously alternate load ($\pm 1.8\text{ cm}$ stroke, $\pm 6.5^\circ$ tilt) so supported soft tissue does not develop secondary compression ischemia.
+  \item \textbf{Head-of-Bed (\texorpdfstring{$30^\circ\text{--}45^\circ$}{30--45 deg}) Shear Compensation:} Future control firmware should couple backrest inclinometers to anti-shear thigh ramps ($+15^\circ\text{--}20^\circ$) to arrest caudal sliding.
+  \item \textbf{Closed-Loop Pressure Mapping and Redundancy:} Integrating a piezoresistive pressure mat above the actuator array enables automatic posture classification (supine vs.\ lateral trochanteric loading) and neighbor-actuator failover if a motor stalls.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{npiap2019}
+European Pressure Ulcer Advisory Panel (EPUAP), National Pressure Injury Advisory Panel (NPIAP), and Pan Pacific Pressure Injury Alliance (PPPIA). \emph{Prevention and Treatment of Pressure Ulcers/Injuries: Clinical Practice Guideline}. 3rd ed., 2019.
+
+\bibitem{reswick1976}
+Reswick JB, Rogers JE. Experience at Rancho Los Amigos Hospital with devices and techniques to prevent pressure sores. In: Kenedi RM, Cowden JM, Scales JT, eds. \emph{Bed Sore Biomechanics}. Macmillan; 1976:301--310.
+
+\bibitem{gefen2008}
+Gefen A, van Nierop B, Bader DL, Oomens CW. Strain-time cell-death threshold for skeletal muscle in a tissue-engineered model system for deep tissue injury. \emph{J Biomech}. 2008;41(9):2003--2012.
+
+\bibitem{gefen2018}
+Gefen A. The future of pressure ulcer prevention is here: Detecting and targeting inflammation early. \emph{EWMA Journal / Biomechanical Modeling Reviews}. 2018--2020.
+
+\bibitem{plagenhoef1983}
+Plagenhoef S, Evans FG, Abdelnour T. Anatomical data for analyzing human motion. \emph{Res Q Exerc Sport}. 1983;54(2):169--178.
+
+\bibitem{ucla2023}
+UCLA Samueli School of Engineering / Hopkins J et al. Actuated compliant-mechanism and reconfigurable alternating-pressure bed architectures for capillary reperfusion. 2022--2024.
+\end{thebibliography}
+
+\end{document}

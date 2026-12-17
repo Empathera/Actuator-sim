@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Empathera — Pressure Ulcer Prevention Actuator Bed Simulator</title>
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+  <div id="app" class="dashboard">
+    <!-- Left / Center 3D Viewport -->
+    <main class="viewport-panel">
+      <div id="viewport-3d" class="viewport-3d"></div>
+
+      <!-- Top-Left Floating Header & Telemetry Pills -->
+      <header class="hud-top-left">
+        <div class="brand-pill">
+          <span class="brand-dot"></span>
+          <span class="brand-title">EMPATHERA</span>
+          <span class="brand-sub">Actuator Offload Sim</span>
+        </div>
+
+        <div class="telemetry-pills">
+          <div id="feasibility-badge" class="hud-pill status-optimal" title="Hardware & kinematic feasibility for active stage">
+            <span class="pill-label">Feasibility</span>
+            <span id="feasibility-text" class="pill-value">Optimal</span>
+          </div>
+
+          <div class="hud-pill">
+            <span class="pill-label">Protection</span>
+            <span id="protection-score" class="pill-value tabular">100%</span>
+          </div>
+
+          <div class="hud-pill">
+            <span class="pill-label">Active Stage</span>
+            <span id="active-stage-pill" class="pill-value">Stage 1</span>
+          </div>
+
+          <div class="hud-pill">
+            <span class="pill-label">Sim Clock</span>
+            <span id="sim-clock" class="pill-value tabular">0.00 / 8.00 hrs</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Bottom-Left Camera Presets & Mouse Hint -->
+      <div class="hud-bottom-left">
+        <div id="camera-presets" class="camera-presets" role="group" aria-label="Camera Presets">
+          <button type="button" class="cam-btn active" data-preset="perspective">3D Perspective</button>
+          <button type="button" class="cam-btn" data-preset="underbed">Under-Bed Actuators</button>
+          <button type="button" class="cam-btn" data-preset="elbow">Elbow Offload</button>
+          <button type="button" class="cam-btn" data-preset="topdown">Top-Down</button>
+          <button type="button" class="cam-btn" data-preset="side">Side Profile</button>
+        </div>
+        <div class="mouse-hint">Drag: Orbit · Right-Drag: Pan · Scroll: Zoom</div>
+      </div>
+
+      <!-- Bottom-Right Live 2D Cross-Section Inspector -->
+      <section id="cross-section-card" class="cross-section-card" aria-label="Live 2D Cross-Section Inspector">
+        <div class="cs-header">
+          <div class="cs-title-group">
+            <span class="cs-title">2D Cross-Section</span>
+            <span id="cs-slice-z" class="cs-sub tabular">Z = 0.00 m</span>
+          </div>
+          <select id="focus-zone-select" class="cs-select" aria-label="Focus Anatomical Zone"></select>
+        </div>
+        <div class="cs-canvas-wrap">
+          <canvas id="cross-section-canvas"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <!-- Right Control & Telemetry Sidebar -->
+    <aside class="sidebar" aria-label="Simulation Controls and Telemetry">
+      <!-- 1. Actuator Hardware Config -->
+      <section class="panel-section">
+        <div class="section-header">
+          <h2>Actuator Hardware Config</h2>
+          <span class="section-tag">Mechanics</span>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label-row">
+            <label for="actuator-count-slider">Actuator Count (X)</label>
+            <span id="actuator-count-value" class="value-badge tabular">24</span>
+          </div>
+          <input
+            id="actuator-count-slider"
+            type="range"
+            min="4"
+            max="36"
+            step="1"
+            value="24"
+          />
+          <div class="control-subrow">
+            <span class="range-bounds">4</span>
+            <span id="min-needed-badge" class="min-needed-badge tabular">Min needed for stage: 16</span>
+            <span class="range-bounds">36</span>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label-row">
+            <label>Ball &amp; Joint Count / Actuator</label>
+          </div>
+          <div id="joints-segmented" class="segmented-control" role="group" aria-label="Joints Per Actuator">
+            <button type="button" class="seg-btn" data-joints="1">1 Joint</button>
+            <button type="button" class="seg-btn active" data-joints="2">2 Joints (Optimal)</button>
+            <button type="button" class="seg-btn" data-joints="3">3 Joints</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label-row">
+            <label>Mattress Architecture</label>
+            <span id="mattress-arch-tag" class="arch-tag arch-hybrid">3-Layer Auxetic</span>
+          </div>
+          <div id="mattress-segmented" class="segmented-control" role="group" aria-label="Mattress Architecture">
+            <button type="button" class="seg-btn" data-mattress="standard_foam">Std. Foam</button>
+            <button type="button" class="seg-btn" data-mattress="monolithic_auxetic">Mono. Auxetic</button>
+            <button type="button" class="seg-btn active" data-mattress="auxetic_hybrid">Auxetic Hybrid</button>
+          </div>
+          <div class="mattress-metrics-row tabular" aria-live="polite">
+            <div class="metric-pill">
+              <span class="metric-pill-label">Lifted Cradle Peak</span>
+              <span id="metric-cradle-peak" class="metric-pill-value">24 mmHg</span>
+            </div>
+            <div class="metric-pill">
+              <span class="metric-pill-label">Trough Depth</span>
+              <span id="metric-trough-depth" class="metric-pill-value">94%</span>
+            </div>
+            <div class="metric-pill">
+              <span class="metric-pill-label">Shear Reduction</span>
+              <span id="metric-shear-reduction" class="metric-pill-value">78%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="data-source-select" class="field-label">Patient Pressure Data Source (PhysioNet PMD)</label>
+          <select id="data-source-select" class="dark-select" aria-label="Patient Pressure Data Source"></select>
+          <div id="data-source-meta" class="data-source-meta tabular">
+            PhysioNet PMD · Cohort Mean · Supine (HOB 0°)
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label-row">
+            <label for="patient-weight-slider">Patient Weight</label>
+            <span id="patient-weight-value" class="value-badge tabular">72 kg</span>
+          </div>
+          <input
+            id="patient-weight-slider"
+            type="range"
+            min="50"
+            max="120"
+            step="1"
+            value="72"
+          />
+          <div class="control-subrow">
+            <span class="range-bounds">50 kg</span>
+            <span class="hint-text">Avg pressure ulcer patient: 72 kg</span>
+            <span class="range-bounds">120 kg</span>
+          </div>
+        </div>
+
+        <div class="control-group view-options">
+          <div class="control-label-row">
+            <label for="mattress-opacity-slider">Mattress X-Ray Opacity</label>
+            <span id="mattress-opacity-value" class="value-badge tabular">0.62</span>
+          </div>
+          <input
+            id="mattress-opacity-slider"
+            type="range"
+            min="0.15"
+            max="1.0"
+            step="0.01"
+            value="0.62"
+          />
+          <div class="toggle-row">
+            <label class="toggle-item">
+              <input id="toggle-heatmap" type="checkbox" checked />
+              <span>Pressure Heatmap</span>
+            </label>
+            <label class="toggle-item">
+              <input id="toggle-patient" type="checkbox" checked />
+              <span>Patient Mesh</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Ulcer Development Sequence Builder -->
+      <section class="panel-section">
+        <div class="section-header">
+          <h2>Ulcer Sequence Builder</h2>
+          <button id="add-stage-btn" type="button" class="btn-small">+ Add Stage</button>
+        </div>
+
+        <div class="control-group">
+          <label for="preset-sequence-select" class="field-label">Preset Clinical Sequence</label>
+          <select id="preset-sequence-select" class="dark-select"></select>
+        </div>
+
+        <div id="sequence-stages-list" class="stages-list" aria-live="polite"></div>
+      </section>
+
+      <!-- 3. Simulation Playback -->
+      <section class="panel-section">
+        <div class="section-header">
+          <h2>Simulation Playback</h2>
+          <span id="playback-state-tag" class="section-tag">Playing</span>
+        </div>
+
+        <div class="playback-controls">
+          <button id="play-pause-btn" type="button" class="btn-primary">Pause</button>
+          <button id="reset-btn" type="button" class="btn-secondary">Reset</button>
+          <div class="speed-group" role="group" aria-label="Playback Speed">
+            <button type="button" class="speed-btn" data-speed="0.5">0.5×</button>
+            <button type="button" class="speed-btn active" data-speed="1">1×</button>
+            <button type="button" class="speed-btn" data-speed="2">2×</button>
+            <button type="button" class="speed-btn" data-speed="4">4×</button>
+          </div>
+        </div>
+
+        <div class="control-group scrubber-group">
+          <div class="control-label-row">
+            <label for="timeline-scrubber">Timeline</label>
+            <span id="timeline-readout" class="tabular hint-text">0.00 / 8.00 hrs</span>
+          </div>
+          <input
+            id="timeline-scrubber"
+            type="range"
+            min="0"
+            max="8"
+            step="0.01"
+            value="0"
+          />
+        </div>
+      </section>
+
+      <!-- 4. Anatomical Risk Telemetry -->
+      <section class="panel-section">
+        <div class="section-header">
+          <h2>Anatomical Risk Telemetry</h2>
+          <span class="threshold-legend">Capillary: 32 mmHg</span>
+        </div>
+        <div id="telemetry-zones-list" class="telemetry-list"></div>
+      </section>
+    </aside>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

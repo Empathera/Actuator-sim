@@ -1,0 +1,494 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.82in,headheight=20pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{colortbl}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[
+  colorlinks=true,
+  linkcolor=empNavy,
+  citecolor=empNavy,
+  urlcolor=empTeal,
+  pdftitle={Empathera Articulated Auxetic Bed: Verification and Validation Testing Benchmark Protocol},
+  pdfauthor={Empathera Medical Systems Engineering},
+  pdfsubject={Medical Device V\&V Testing Benchmark Protocol (ANSI/RESNA SS-1, IEC 60601-2-52)}
+]{hyperref}
+
+% --- Color Palette (Clinical / Medical-Device V&V Standard) ---
+\definecolor{empNavy}{HTML}{14365D}
+\definecolor{empTeal}{HTML}{1B6B7A}
+\definecolor{empSlate}{HTML}{4A5568}
+\definecolor{empLightBg}{HTML}{F2F6FA}
+\definecolor{empRowAlt}{HTML}{F8FAFC}
+\definecolor{empRule}{HTML}{CBD5E1}
+\definecolor{empPassBg}{HTML}{EAF7EE}
+\definecolor{empFailBg}{HTML}{FDF0F0}
+
+% --- Typography & Section Styling ---
+\titleformat{\section}
+  {\large\bfseries\color{empNavy}}
+  {\thesection.}{0.55em}{}
+  [\vspace{-0.35em}\textcolor{empNavy}{\rule{\textwidth}{0.9pt}}]
+
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{empTeal}}
+  {\thesubsection}{0.5em}{}
+
+\titlespacing*{\section}{0pt}{1.15em}{0.45em}
+\titlespacing*{\subsection}{0pt}{0.85em}{0.3em}
+
+% --- Header & Footer ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{empSlate}\textbf{EMPATHERA V\&V BENCHMARK PROTOCOL} \textbar{} DOC-VV-2026-001 (Rev 1.0)}
+\fancyhead[R]{\footnotesize\color{empSlate}ANSI/RESNA SS-1 \& IEC 60601-2-52}
+\fancyfoot[L]{\footnotesize\color{empSlate}Empathera Articulated Auxetic Bed --- Confidential Engineering Control Document}
+\fancyfoot[R]{\footnotesize\color{empSlate}Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{empRule}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{empRule}\leaders\hrule height \footrulewidth\hfill}}
+
+% --- Table Column Helpers ---
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\setlist[itemize]{leftmargin=1.4em, itemsep=0.22em, topsep=0.25em}
+\setlist[enumerate]{leftmargin=1.6em, itemsep=0.22em, topsep=0.25em}
+
+\begin{document}
+\thispagestyle{plain}
+
+% ============================================================================
+% TITLE BANNER & DOCUMENT CONTROL BLOCK
+% ============================================================================
+\noindent
+\begin{tabularx}{\textwidth}{@{}Y@{}}
+  \cellcolor{empNavy}{%
+    \parbox{\dimexpr\textwidth-2\tabcolsep\relax}{%
+      \vspace{0.7em}
+      \centering
+      {\Large\bfseries\color{white} Empathera Articulated Auxetic Bed}\\[0.25em]
+      {\large\bfseries\color{white} Verification \& Validation Testing Benchmark Protocol}\\[0.4em]
+      {\small\color{empLightBg} Aligned with ANSI/RESNA SS-1 (NPIAP S3I Support Surface Standards) and IEC 60601-2-52 Medical Bed Safety}
+      \vspace{0.7em}
+    }%
+  }
+\end{tabularx}
+
+\vspace{0.55em}
+
+{\small\noindent%
+\renewcommand{\arraystretch}{1.22}%
+\begin{tabularx}{\textwidth}{|L{0.16\textwidth}|L{0.30\textwidth}|L{0.17\textwidth}|Y|}
+  \hline
+  \rowcolor{empLightBg}
+  \textbf{Document ID} & \texttt{EMP-VV-BM-001} & \textbf{Revision / Status} & Rev 1.0 --- Formal Release \\
+  \hline
+  \textbf{System Under Test} & Empathera 24-Actuator Articulated Auxetic Bed & \textbf{Primary Standards} & ANSI/RESNA SS-1; NPIAP S3I; IEC 60601-2-52 \\
+  \hline
+  \rowcolor{empLightBg}
+  \textbf{Lifecycle Scope} & Phase 1 (Digital Twin) $\rightarrow$ Phase 2 (Benchtop) $\rightarrow$ Phase 3 (Prototype) & \textbf{Clinical Objective} & Pressure Ulcer / DTI Prevention ($\le 32\text{ mmHg}$ offloading) \\
+  \hline
+\end{tabularx}
+}
+
+\vspace{0.4em}
+
+% ============================================================================
+% SECTION 1: EXECUTIVE SUMMARY & 3-PHASE VERIFICATION ROADMAP
+% ============================================================================
+\section{Executive Summary \& 3-Phase Verification Roadmap}
+
+The \textbf{Empathera Articulated Auxetic Bed} is an active, closed-loop therapeutic support surface engineered to prevent hospital-acquired pressure injuries (HAPIs) and deep tissue injuries (DTIs) in immobilized patients. The system combines a 24-actuator articulated array---each actuator featuring a 2-joint tilting kinematic mechanism capable of $\pm 24^\circ$ off-axis articulation---with a negative-Poisson's-ratio auxetic thermoplastic polyurethane (TPU) top lattice and a 4-way stretch medical-grade cover. Unlike passive alternating-air mattresses that induce hammocking and tangential skin shear, Empathera executes localized prominence offloading paired with surrounding anatomical cradling and slow, physiologically damped 8-hour reperfusion cycles.
+
+This protocol defines the quantitative Verification and Validation (V\&V) benchmark suite required to advance the platform from computational simulation through physical benchtop validation to full-scale pre-clinical prototype release. Every requirement maps directly to clinical capillary closing thresholds ($\le 32\text{ mmHg}$), Gefen DTI mechanobiological risk limits, ANSI/RESNA SS-1 (NPIAP S3I) support surface test methods, and IEC 60601-2-52 medical bed electromechanical safety standards.
+
+Verification proceeds across three gated engineering phases summarized in Table~\ref{tab:roadmap}. Advancement to a subsequent phase requires 100\% clearance of all hard-fail gates and formal sign-off under Section~4.
+
+\begin{table}[htbp]
+\centering
+\caption{Three-Phase Empathera Verification \& Validation Roadmap.}
+\label{tab:roadmap}
+\renewcommand{\arraystretch}{1.24}
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{0.16\textwidth}L{0.23\textwidth}L{0.18\textwidth}L{0.23\textwidth}Y@{}}
+  \toprule
+  \rowcolor{empLightBg}
+  \textbf{Phase} & \textbf{Platform \& Scope} & \textbf{Active Pillars} & \textbf{Key Test Inputs} & \textbf{Phase Exit Gate} \\
+  \midrule
+  \textbf{Phase 1}\newline Digital Twin \& Software Benchmark &
+  \texttt{ActuatorSimulationEngine} coupled with PhysioNet PmatData (\texttt{S1}--\texttt{S13}) and biometric extremes &
+  BM-P1, BM-P2, BM-P3, BM-P5 (fault logic) &
+  13 real human subjects; 48--120\,kg extremes; $0^\circ/30^\circ/45^\circ$ HOB; $30^\circ$ lateral; $\pm 5/\pm 10$\,cm drift; 8\,h cycle &
+  0 Hard Fails; $\ge 92.3\%$ cohort pass; 8\,h DTI risk $<5\%$; automated CI lock \\
+  \rowcolor{empRowAlt}
+  \textbf{Phase 2}\newline 4-Actuator Physical Benchtop Rig &
+  $2\times 2$ physical 2-joint actuator cluster, auxetic TPU coupon, 4-way cover, rigid indenter &
+  BM-P1, BM-P2, BM-P4, BM-P5 (M3, stall) &
+  RESNA SS-1 rigid anthropomorphic indenter; 250\,N static / 125\,N dynamic off-axis load; 100k fatigue cycles; shear load cell &
+  Trough retention $\ge 85\%$; zero buckling at $\pm 24^\circ$; noise $<45$\,dBA; thermal $<41^\circ\text{C}$ \\
+  \textbf{Phase 3}\newline Full 24-Actuator Prototype &
+  Complete hospital-frame articulated auxetic bed with embedded sensor array, PSU, and firmware &
+  All 5 Pillars (BM-P1 through BM-P5) &
+  Full-body Xsensor/Tekscan pressure mapping; human volunteers; RESNA M3 microclimate; IEC 60601-2-52 safety &
+  100\% Clinical Pass compliance; $N{-}1$ stall $\le 32$\,mmHg; power-loss safe return $<30$\,s \\
+  \bottomrule
+\end{tabularx}
+}
+\end{table}
+
+% ============================================================================
+% SECTION 2: DETAILED BENCHMARK SPECIFICATION ACROSS 5 PILLARS
+% ============================================================================
+\section{Detailed Benchmark Specification Across 5 Pillars}
+
+Each verification pillar is decomposed into traceable test cases (\texttt{BM-P\#.\#}). In all tables below, \textbf{Optimal Target} denotes the internal engineering excellence goal, \textbf{Clinical Pass Limit} denotes the mandatory acceptance boundary for release, and \textbf{Hard Fail Criterion} triggers an immediate design hold and mandatory root-cause remediation.
+
+% --- Pillar 1 ---
+\subsection{Pillar 1 (\texttt{BM-P1}): Pressure Redistribution \& Offloading}
+
+Pillar~1 evaluates the core therapeutic mechanism: relieving bony prominences (sacrum, ischial tuberosities, trochanters, heels, scapulae, occiput) below capillary closing pressure ($\le 32\text{ mmHg}$) without creating secondary pressure spikes on adjacent cradling actuators or losing trough geometry due to cover hammocking.
+
+\begin{table}[htbp]
+\centering
+\caption{Pillar 1 (\texttt{BM-P1}) Benchmark Specification: Pressure Redistribution \& Offloading.}
+\label{tab:bm-p1}
+\renewcommand{\arraystretch}{1.22}
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{0.095\textwidth}L{0.155\textwidth}Y L{0.12\textwidth}L{0.135\textwidth}L{0.165\textwidth}@{}}
+  \toprule
+  \rowcolor{empLightBg}
+  \textbf{Test ID} & \textbf{Metric} & \textbf{Instrumentation / Method} & \textbf{Optimal Target} & \textbf{Clinical Pass Limit} & \textbf{Hard Fail Criterion} \\
+  \midrule
+  \texttt{BM-P1.1} &
+  Offloaded Bony Prominence PPI &
+  Peak Pressure Index ($3\times 3$ sensor window, $9\text{ cm}^2$) over active offloaded prominence via calibrated pressure mat / digital twin &
+  $< 20\text{ mmHg}$ &
+  $\le 32\text{ mmHg}$ &
+  $> 32\text{ mmHg}$ (sustained capillary occlusion) \\
+  \rowcolor{empRowAlt}
+  \texttt{BM-P1.2} &
+  Lifted Cradle Peak Pressure &
+  Maximum interface pressure recorded on adjacent load-bearing cradle actuators supporting redistributed patient mass &
+  $< 25\text{ mmHg}$ &
+  $\le 32\text{ mmHg}$ &
+  $> 35\text{ mmHg}$ or secondary zone $> 32\text{ mmHg}$ $> 2\text{ h}$ \\
+  \texttt{BM-P1.3} &
+  Trough Depth Retention &
+  Ratio of measured cover/auxetic deflection at offloaded trough center to commanded actuator retraction ($\Delta z_{\text{meas}}/\Delta z_{\text{cmd}}$) &
+  $\ge 92\%$ &
+  $\ge 85\%$ &
+  $< 85\%$ (cover hammocking / bridging failure) \\
+  \rowcolor{empRowAlt}
+  \texttt{BM-P1.4} &
+  Contact Envelopment Gain &
+  Percentage increase in effective load-bearing contact area ($P \ge 5\text{ mmHg}$) relative to flat reference hospital foam (RESNA SS-1 M1) &
+  $\ge +25\%$ &
+  $\ge +15\%$ &
+  $< +10\%$ or abrupt contact discontinuity \\
+  \bottomrule
+\end{tabularx}
+}
+\end{table}
+
+% --- Pillar 2 ---
+\subsection{Pillar 2 (\texttt{BM-P2}): Shear Mitigation \& 8-Hour Reperfusion}
+
+Pillar~2 quantifies tangential skin-surface shear forces during elevation and tilting, cumulative 8-hour tissue damage risk using the Gefen ischemia-strain model, and physiological transition kinematics that prevent patient startle or micro-awakening.
+
+\begin{table}[htbp]
+\centering
+\caption{Pillar 2 (\texttt{BM-P2}) Benchmark Specification: Shear Mitigation \& 8-Hour Reperfusion.}
+\label{tab:bm-p2}
+\renewcommand{\arraystretch}{1.22}
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{0.095\textwidth}L{0.155\textwidth}Y L{0.12\textwidth}L{0.135\textwidth}L{0.165\textwidth}@{}}
+  \toprule
+  \rowcolor{empLightBg}
+  \textbf{Test ID} & \textbf{Metric} & \textbf{Instrumentation / Method} & \textbf{Optimal Target} & \textbf{Clinical Pass Limit} & \textbf{Hard Fail Criterion} \\
+  \midrule
+  \texttt{BM-P2.1} &
+  Tangential Skin Shear Reduction &
+  Tri-axial shear load cell under sacral/gluteal indenter during $30^\circ$/$45^\circ$ HOB articulation and cradle tilt vs.\ standard foam (RESNA M4) &
+  $\ge 65\%$ reduction &
+  $\ge 50\%$ reduction &
+  $< 50\%$ reduction or shear spike $> 15\text{ N}$ \\
+  \rowcolor{empRowAlt}
+  \texttt{BM-P2.2} &
+  8-Hour Cumulative DTI Risk &
+  Time-integrated Gefen sigmoid ischemia-strain damage integral across all anatomical nodes over a full 8-hour alternating cycle &
+  $0.0\%$ &
+  $< 5.0\%$ &
+  $\ge 5.0\%$ or any node un-reperfused $> 120\text{ min}$ \\
+  \texttt{BM-P2.3} &
+  Stage Transition Settling Time &
+  10\%--90\% kinematic ramp duration between consecutive offloading stages measured via actuator encoders and S-curve telemetry &
+  $15\text{--}25\text{ s}$ smooth S-curve &
+  $10\text{--}30\text{ s}$ smooth ramp &
+  $< 10\text{ s}$ (patient startle/jerk) or $> 30\text{ s}$ (lag) \\
+  \bottomrule
+\end{tabularx}
+}
+\end{table}
+
+% --- Pillar 3 ---
+\subsection{Pillar 3 (\texttt{BM-P3}): Real-Human Generalization \& Off-Center Drift}
+
+Pillar~3 validates that offloading performance generalizes across real human anthropometries (PhysioNet PMD cohort \texttt{S1}--\texttt{S13}), handles unassisted patient migration off bed centerline, maintains protection across clinical postures, and prevents bottoming-out across cachectic to bariatric extremes.
+
+\begin{table}[htbp]
+\centering
+\caption{Pillar 3 (\texttt{BM-P3}) Benchmark Specification: Real-Human Generalization \& Off-Center Drift.}
+\label{tab:bm-p3}
+\renewcommand{\arraystretch}{1.22}
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{0.095\textwidth}L{0.155\textwidth}Y L{0.12\textwidth}L{0.135\textwidth}L{0.165\textwidth}@{}}
+  \toprule
+  \rowcolor{empLightBg}
+  \textbf{Test ID} & \textbf{Metric} & \textbf{Instrumentation / Method} & \textbf{Optimal Target} & \textbf{Clinical Pass Limit} & \textbf{Hard Fail Criterion} \\
+  \midrule
+  \texttt{BM-P3.1} &
+  PhysioNet PMD Cohort Pass Rate &
+  Automated evaluation across all 13 subjects (\texttt{S1}--\texttt{S13}) in PhysioNet PMD v1.0.0 verifying \texttt{BM-P1.1}, \texttt{BM-P1.2}, and \texttt{BM-P2.2} &
+  $100\%$ (13/13 subjects) &
+  $\ge 92.3\%$ ($\ge 12/13$ subjects) &
+  $< 92.3\%$ or any subject PPI $> 35\text{ mmHg}$ \\
+  \rowcolor{empRowAlt}
+  \texttt{BM-P3.2} &
+  Patient Off-Center Drift Tolerance &
+  Controlled lateral ($\pm X$) and longitudinal ($\pm Z$) body shift at $\pm 5\text{ cm}$ and $\pm 10\text{ cm}$ from nominal bed centerline &
+  $\le 25\text{ mmHg}$ ($\pm 5$\,cm);\newline $\le 30\text{ mmHg}$ ($\pm 10$\,cm) &
+  $\le 32\text{ mmHg}$ ($\pm 5$\,cm);\newline graceful re-cradle at $\pm 10$\,cm &
+  $> 32\text{ mmHg}$ at $\pm 5$\,cm or cradle collapse at $\pm 10$\,cm \\
+  \texttt{BM-P3.3} &
+  Multi-Posture Clinical Support &
+  Supine ($0^\circ$), Semi-Fowler ($30^\circ$ HOB), Fowler ($45^\circ$ HOB), and $30^\circ$ Left/Right Lateral Wedge configurations &
+  $< 24\text{ mmHg}$ across all postures &
+  $\le 32\text{ mmHg}$ across all postures &
+  $> 32\text{ mmHg}$ or sacral migration $> 4\text{ cm}$ \\
+  \rowcolor{empRowAlt}
+  \texttt{BM-P3.4} &
+  Cachectic to Bariatric Extremes &
+  Synthetic and weighted anthropomorphic phantoms spanning cachectic ($48\text{ kg}$, BMI $16.5$) to bariatric ($120\text{ kg}$, BMI $38.0$) &
+  $< 22\text{ mmHg}$ (48\,kg);\newline $< 28\text{ mmHg}$ (120\,kg) &
+  $\le 32\text{ mmHg}$; zero bottoming-out (48--120\,kg) &
+  Bottoming-out onto chassis or PPI $> 32\text{ mmHg}$ \\
+  \bottomrule
+\end{tabularx}
+}
+\end{table}
+
+% --- Pillar 4 ---
+\subsection{Pillar 4 (\texttt{BM-P4}): Mechanical, Auxetic \& Acoustic Reliability}
+
+Pillar~4 verifies electromechanical durability, off-axis structural margins of the 2-joint actuator linkage, long-term fatigue life of the auxetic TPU lattice, and ICU-grade acoustic and thermal comfort.
+
+\begin{table}[htbp]
+\centering
+\caption{Pillar 4 (\texttt{BM-P4}) Benchmark Specification: Mechanical, Auxetic \& Acoustic Reliability.}
+\label{tab:bm-p4}
+\renewcommand{\arraystretch}{1.22}
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{0.095\textwidth}L{0.155\textwidth}Y L{0.12\textwidth}L{0.135\textwidth}L{0.165\textwidth}@{}}
+  \toprule
+  \rowcolor{empLightBg}
+  \textbf{Test ID} & \textbf{Metric} & \textbf{Instrumentation / Method} & \textbf{Optimal Target} & \textbf{Clinical Pass Limit} & \textbf{Hard Fail Criterion} \\
+  \midrule
+  \texttt{BM-P4.1} &
+  2-Joint Off-Axis Proof Load &
+  Universal load frame applying $250\text{ N}$ static proof load and $125\text{ N}$ dynamic cycling at full $\pm 24^\circ$ actuator tilt &
+  Zero buckling; elastic deflection $< 0.5\text{ mm}$ &
+  Zero buckling, yield, or joint binding &
+  Buckling, permanent deformation, or joint seizure \\
+  \rowcolor{empRowAlt}
+  \texttt{BM-P4.2} &
+  Auxetic TPU Lattice Fatigue &
+  Accelerated cyclic compression/shear ($100{,}000+$ cycles at 50\% nominal strain) measuring height recovery and stiffness &
+  $< 5\%$ permanent set; $< 5\%$ stiffness drift &
+  $< 10\%$ permanent set; zero strut fracture &
+  $\ge 10\%$ set, strut cracking, or auxetic collapse \\
+  \texttt{BM-P4.3} &
+  Acoustic Noise Floor &
+  Class-1 sound level meter ($1\text{ m}$ distance, A-weighted, background $< 30\text{ dBA}$) during full-array stage transitions &
+  $< 38\text{ dBA}$ &
+  $< 45\text{ dBA}$ &
+  $\ge 45\text{ dBA}$ or audible tonal whine \\
+  \rowcolor{empRowAlt}
+  \texttt{BM-P4.4} &
+  Motor Thermal Rise &
+  IR thermography and embedded thermistors after 8\,h continuous worst-case ($120\text{ kg}$) duty cycle (IEC 60601-1 Clause 11) &
+  $< 37^\circ\text{C}$ accessible surface &
+  $< 41^\circ\text{C}$ accessible surface &
+  $\ge 41^\circ\text{C}$ or thermal protection trip \\
+  \bottomrule
+\end{tabularx}
+}
+\end{table}
+
+% --- Pillar 5 ---
+\subsection{Pillar 5 (\texttt{BM-P5}): Medical Safety, Microclimate \& Fault Tolerance}
+
+Pillar~5 establishes IEC 60601-2-52 fault-tolerant operation, emergency return behavior, skin microclimate regulation per ANSI/RESNA SS-1 Section M3, and hospital-grade chemical disinfection resilience.
+
+\begin{table}[htbp]
+\centering
+\caption{Pillar 5 (\texttt{BM-P5}) Benchmark Specification: Medical Safety, Microclimate \& Fault Tolerance.}
+\label{tab:bm-p5}
+\renewcommand{\arraystretch}{1.22}
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{0.095\textwidth}L{0.155\textwidth}Y L{0.12\textwidth}L{0.135\textwidth}L{0.165\textwidth}@{}}
+  \toprule
+  \rowcolor{empLightBg}
+  \textbf{Test ID} & \textbf{Metric} & \textbf{Instrumentation / Method} & \textbf{Optimal Target} & \textbf{Clinical Pass Limit} & \textbf{Hard Fail Criterion} \\
+  \midrule
+  \texttt{BM-P5.1} &
+  Single-Actuator Stall ($N{-}1$) &
+  Fault injection locking any single actuator at min/mid/max stroke; verify adjacent compensation and caregiver alert &
+  Prominence $< 26\text{ mmHg}$; alert $< 1\text{ s}$ &
+  Active prominence $\le 32\text{ mmHg}$; alert $\le 2\text{ s}$ &
+  Prominence $> 32\text{ mmHg}$ or undetected stall \\
+  \rowcolor{empRowAlt}
+  \texttt{BM-P5.2} &
+  Power-Loss Safe Return &
+  Abrupt AC mains disconnect during peak articulated state; verify battery-backed/passive return to flat neutral \& CPR mode &
+  Flat neutral $< 15\text{ s}$; zero pinch points &
+  Flat neutral $< 30\text{ s}$; manual CPR release &
+  Locked tilted state, abrupt drop, or pinch hazard \\
+  \texttt{BM-P5.3} &
+  Microclimate Heat \& Moisture &
+  ANSI/RESNA SS-1 M3 thermodynamic indenter ($37^\circ\text{C}$, calibrated moisture flux) over 3\,h continuous contact &
+  $\Delta T \le 1.5^\circ\text{C}$;\newline $\text{RH} \le 65\%$ &
+  $\Delta T \le 2.5^\circ\text{C}$;\newline $\text{RH} \le 75\%$ &
+  $\Delta T > 2.5^\circ\text{C}$, $\text{RH} > 75\%$, or pooling \\
+  \rowcolor{empRowAlt}
+  \texttt{BM-P5.4} &
+  4-Way Cover Disinfectant Durability &
+  500 hospital wipe cycles (1:10 sodium hypochlorite, quaternary ammonium, 70\% IPA) followed by tensile \& hydrostatic head tests &
+  $< 3\%$ elasticity loss; zero fluid ingress &
+  $< 10\%$ modulus change; zero delamination &
+  Cracking, delamination, or fluid permeation \\
+  \bottomrule
+\end{tabularx}
+}
+\end{table}
+
+% ============================================================================
+% SECTION 3: PHASE 1 SOFTWARE TEST EXECUTION PROTOCOL
+% ============================================================================
+\section{Phase 1 Software Test Execution Protocol}
+
+Phase~1 executes an automated, deterministic verification suite against the JavaScript/WebGL digital twin (\texttt{ActuatorSimulationEngine}), combining the embedded PhysioNet Pressure Map Dataset (\texttt{pmatDataset.js}, subjects \texttt{S1}--\texttt{S13}) with synthetic biometric profiles (\texttt{patientBiometrics.js}) located under \nolinkurl{src/simulation/}.
+
+\subsection{Automated Test Matrix \& Execution Sequence}
+
+The Phase~1 test runner invokes \texttt{ActuatorSimulationEngine} in headless deterministic mode (fixed $\Delta t = 0.05\text{ s}$ integration step, zero stochastic jitter) across four mandatory suites:
+
+\begin{enumerate}
+  \item \textbf{Cohort Baseline Suite (\texttt{S1}--\texttt{S13}):} Load each of the 13 PhysioNet PMD subjects in supine ($0^\circ$ HOB), Semi-Fowler ($30^\circ$ HOB), Fowler ($45^\circ$ HOB), and $30^\circ$ Left/Right Lateral postures. Execute a full multi-stage offloading cycle and sample Peak Pressure Index ($\text{PPI}$), Lifted Cradle Peak ($P_{\text{cradle}}$), Trough Depth Retention ($\text{TDR}$), Contact Envelopment Gain ($\text{CEG}$), and tangential shear proxy ($\tau_{\text{tan}}$).
+  \item \textbf{Off-Center Drift Sweep:} For representative subjects (\texttt{S1}, \texttt{S5}, \texttt{S9}, \texttt{S13}), apply rigid-body translations across $(\Delta X, \Delta Z) \in \{-10, -5, 0, +5, +10\}\text{ cm}$ and assert closed-loop prominence tracking without cradle collapse.
+  \item \textbf{Biometric Extreme \& 8-Hour Reperfusion Run:} Simulate $48\text{ kg}$ (cachectic) and $120\text{ kg}$ (bariatric) profiles over $T = 28{,}800\text{ s}$ ($8.0\text{ h}$) of continuous scheduled stage transitions, integrating the Gefen DTI risk accumulator at every anatomical prominence node.
+  \item \textbf{Single-Actuator Fault Injection ($N{-}1$):} Systematically clamp each of the 24 actuators ($i \in \{1,\dots,24\}$) to a stalled state at its current height during active sacral and heel offloading, verifying neighbor redistribution keeps active prominence $\text{PPI} \le 32\text{ mmHg}$.
+\end{enumerate}
+
+\subsection{Quantitative Scoring Formulas}
+
+For each test case $k$, the automated harness computes the following normalized metrics:
+
+\begin{align}
+  \text{PPI}_k &= \max_{(r,c)\in\Omega_{\text{prom}}} \left(\frac{1}{9}\sum_{u=-1}^{1}\sum_{v=-1}^{1} P(r+u,\, c+v)\right), &
+  \text{TDR}_k &= \frac{\Delta z_{\text{surface}}}{\Delta z_{\text{actuator,cmd}}} \times 100\%, \\[0.35em]
+  \text{CEG}_k &= \frac{A_{\text{emp}} - A_{\text{foam}}}{A_{\text{foam}}} \times 100\%, &
+  R_{\text{DTI}}(8\text{ h}) &= \max_{j\in\mathcal{N}} \left(\frac{1}{T}\int_{0}^{T} \sigma\!\left(\frac{P_j(t) - P_{\text{crit}}}{\kappa}\right)\,dt\right) \times 100\%,
+\end{align}
+
+where $\Omega_{\text{prom}}$ denotes the active bony prominence region of interest, $A_{\text{emp}}$ and $A_{\text{foam}}$ are the effective load-bearing contact areas ($P \ge 5\text{ mmHg}$) on Empathera and baseline hospital foam respectively, $\mathcal{N}$ is the set of tracked anatomical nodes, $P_{\text{crit}} = 32\text{ mmHg}$ is the capillary occlusion threshold, $\kappa = 4.0\text{ mmHg}$ is the logistic transition slope, and $\sigma(\cdot)$ is the Gefen sigmoid damage rate kernel with reperfusion recovery decay during offloaded intervals ($P_j(t) < 20\text{ mmHg}$).
+
+Each individual metric $m$ is assigned a continuous score $s_m \in [0, 100]$:
+\begin{equation}
+  s_m =
+  \begin{cases}
+    100, & \text{if } m \text{ meets or exceeds Optimal Target,} \\
+    70 + 30 \cdot \dfrac{m_{\text{pass}} - m}{m_{\text{pass}} - m_{\text{opt}}}, & \text{if } m \text{ lies between Clinical Pass Limit and Optimal Target,} \\
+    0, & \text{if } m \text{ violates Clinical Pass Limit (Fail).}
+  \end{cases}
+\end{equation}
+
+\subsection{Automated Pass/Fail Gate Rules}
+
+A Phase~1 software build achieves \textbf{PASS} status if and only if all four deterministic gate criteria hold simultaneously:
+
+\begin{itemize}
+  \item \textbf{Rule 1 (Hard-Fail Veto):} Zero occurrences of any Hard Fail Criterion across \texttt{BM-P1}, \texttt{BM-P2}, \texttt{BM-P3}, or \texttt{BM-P5.1} ($N_{\text{hard-fail}} = 0$). Any single hard fail immediately terminates release qualification.
+  \item \textbf{Rule 2 (Cohort Pass Rate):} At least $12/13$ ($\ge 92.3\%$) of PhysioNet PMD subjects (\texttt{S1}--\texttt{S13}) pass all Pillar~1 and Pillar~2 limits simultaneously, with zero subjects exceeding $35\text{ mmHg}$ peak prominence pressure.
+  \item \textbf{Rule 3 (8-Hour DTI \& Drift Floor):} Cumulative 8-hour DTI risk $R_{\text{DTI}}(8\text{ h}) < 5.0\%$ for all cohort subjects and both $48\text{ kg}$ / $120\text{ kg}$ extremes, and $\text{PPI} \le 32\text{ mmHg}$ across all $\pm 5\text{ cm}$ off-center drift trials.
+  \item \textbf{Rule 4 (Composite Benchmark Score):} Mean weighted benchmark score $\bar{S}_{\text{BM}} \ge 80.0 / 100$ with no individual pillar average below $75.0 / 100$, and zero regression ($> 2.0\text{ mmHg}$ degradation) relative to the prior tagged release baseline.
+\end{itemize}
+
+% ============================================================================
+% SECTION 4: ENGINEERING VERIFICATION SIGN-OFF MATRIX & STANDARDS REFERENCES
+% ============================================================================
+\section{Engineering Verification Sign-Off Matrix \& Standards References}
+
+Formal release of each verification phase requires archived test telemetry (JSON/CSV logs, raw pressure maps, load-cell traces, and acoustic/thermal certificates) reviewed and countersigned by the responsible engineering authorities in Table~\ref{tab:signoff}.
+
+\begin{table}[htbp]
+\centering
+\caption{Engineering Verification \& Release Sign-Off Matrix.}
+\label{tab:signoff}
+\renewcommand{\arraystretch}{1.32}
+{\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{0.21\textwidth}L{0.18\textwidth}Y L{0.17\textwidth}L{0.12\textwidth}@{}}
+  \toprule
+  \rowcolor{empLightBg}
+  \textbf{Role / Discipline} & \textbf{Pillar Ownership} & \textbf{Required Verification Evidence} & \textbf{Signature} & \textbf{Date} \\
+  \midrule
+  Systems \& Simulation Lead &
+  \texttt{BM-P1}, \texttt{BM-P2}, \texttt{BM-P3} &
+  Phase~1 CI report (\texttt{S1}--\texttt{S13}), 8\,h DTI logs, drift sweep matrix &
+  \rule{0.15\textwidth}{0.4pt} & \rule{0.10\textwidth}{0.4pt} \\
+  \rowcolor{empRowAlt}
+  Mechanical \& Auxetics Lead &
+  \texttt{BM-P4.1}, \texttt{BM-P4.2}, \texttt{BM-P5.4} &
+  250\,N off-axis proof report, 100k TPU fatigue log, cover chemical test &
+  \rule{0.15\textwidth}{0.4pt} & \rule{0.10\textwidth}{0.4pt} \\
+  Mechatronics \& Firmware Lead &
+  \texttt{BM-P2.3}, \texttt{BM-P4.3}, \texttt{BM-P4.4}, \texttt{BM-P5.1}, \texttt{BM-P5.2} &
+  Acoustic dBA sweep, 8\,h thermal map, $N{-}1$ stall \& power-loss logs &
+  \rule{0.15\textwidth}{0.4pt} & \rule{0.10\textwidth}{0.4pt} \\
+  \rowcolor{empRowAlt}
+  Clinical \& Regulatory QA Lead &
+  All Pillars (ANSI/RESNA \& IEC 60601-2-52) &
+  RESNA SS-1 M1/M3/M4 certificates, IEC 60601-2-52 safety checklist &
+  \rule{0.15\textwidth}{0.4pt} & \rule{0.10\textwidth}{0.4pt} \\
+  \bottomrule
+\end{tabularx}
+}
+\end{table}
+
+\subsection{Normative Standards \& Clinical Literature References}
+
+{\small
+\begin{enumerate}[label={[\arabic*]}, leftmargin=2.1em, itemsep=0.25em]
+  \item \textbf{ANSI/RESNA SS-1:2019}, \textit{American National Standard for Support Surfaces --- Volume 1: Requirements and Test Methods for Full Body Support Surfaces} (including Section M1: Immersion/Envelopment, Section M3: Microclimate / Heat and Water Vapor Dissipation, and Section M4: Horizontal Stiffness / Shear). Rehabilitation Engineering and Assistive Technology Society of North America.
+  \item \textbf{NPIAP S3I (2019)}, \textit{National Pressure Injury Advisory Panel Support Surface Standards Initiative: Terms and Definitions Related to Support Surfaces}, Ver.\ 01/29/2007 (rev.\ 2019).
+  \item \textbf{IEC 60601-2-52:2009 + AMD1:2015}, \textit{Medical electrical equipment --- Part 2-52: Particular requirements for the basic safety and essential performance of medical beds}, together with \textbf{IEC 60601-1:2005 + AMD2:2020} (Clause 11: Protection against excessive temperatures and other hazards).
+  \item \textbf{Gefen, A. (2008--2009)}, ``How much time does it take to get a pressure ulcer? Integrated evidence from human, animal, and in vitro studies,'' \textit{Ostomy Wound Management}, 54(10):26--35; and ``Reswick and Rogers pressure-time curve for pressure ulcer risk,'' \textit{Journal of Wound Care}, 18(9):365--370.
+  \item \textbf{Pouyan, M.\,B., Birjandtalab, J., Heydarzadeh, M., Nourani, M., \& Ostadabbas, S. (2017)}, ``A Pressure Map Dataset for In-Bed Posture Classification,'' \textit{PhysioNet} (PMD v1.0.0), \url{https://doi.org/10.13026/C2259Q}.
+\end{enumerate}
+}
+
+\end{document}

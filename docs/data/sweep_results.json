@@ -1,0 +1,2736 @@
+{
+  "generatedAt": "2026-12-17T19:43:16.153Z",
+  "bedDims": {
+    "width": 0.9,
+    "length": 2,
+    "mattressThickness": 0.15,
+    "actuatorBaseY": 0,
+    "actuatorNeutralTopY": 0.34
+  },
+  "defaultPatient": {
+    "age": 74,
+    "heightCm": 170,
+    "weightKg": 72,
+    "bmi": 24.9,
+    "capillaryClosingMmHg": 32
+  },
+  "riskZones": [
+    {
+      "id": "occiput",
+      "name": "Occiput (Posterior Skull)",
+      "shortName": "Occiput",
+      "x": 0,
+      "z": -0.78,
+      "radius": 0.09,
+      "segmentWeightPct": 8.2,
+      "basePressureMmHg": 52,
+      "targetLiftAngleDeg": 20,
+      "recommendedLocalActuators": 3,
+      "liftOffsets": [
+        {
+          "dx": -0.14,
+          "dz": 0.04,
+          "role": "lift_cradle",
+          "tiltXDeg": -6,
+          "tiltZDeg": -18
+        },
+        {
+          "dx": 0.14,
+          "dz": 0.04,
+          "role": "lift_cradle",
+          "tiltXDeg": -6,
+          "tiltZDeg": 18
+        },
+        {
+          "dx": 0,
+          "dz": 0.15,
+          "role": "lift_ramp",
+          "tiltXDeg": -15,
+          "tiltZDeg": 0
+        }
+      ],
+      "clinicalNote": "Thin scalp subcutaneous tissue over occipital protuberance; requires cervical-parietal cradling without hyperextending the neck."
+    },
+    {
+      "id": "scapula_l",
+      "name": "Left Scapula",
+      "shortName": "Scapula L",
+      "x": -0.15,
+      "z": -0.44,
+      "radius": 0.11,
+      "segmentWeightPct": 10,
+      "basePressureMmHg": 56,
+      "targetLiftAngleDeg": 18,
+      "recommendedLocalActuators": 4,
+      "liftOffsets": [
+        {
+          "dx": -0.14,
+          "dz": 0.01,
+          "role": "lift_cradle",
+          "tiltXDeg": 0,
+          "tiltZDeg": -18
+        },
+        {
+          "dx": 0.15,
+          "dz": 0,
+          "role": "lift_cradle",
+          "tiltXDeg": 0,
+          "tiltZDeg": 14
+        },
+        {
+          "dx": 0,
+          "dz": -0.15,
+          "role": "lift_ramp",
+          "tiltXDeg": 14,
+          "tiltZDeg": -4
+        },
+        {
+          "dx": -0.13,
+          "dz": 0.16,
+          "role": "lift_ramp",
+          "tiltXDeg": -14,
+          "tiltZDeg": -10
+        }
+      ],
+      "clinicalNote": "Scapular spine concentrates shear during head-of-bed elevation; paraspinal and lateral ribcage cradles float the bony ridge."
+    },
+    {
+      "id": "scapula_r",
+      "name": "Right Scapula",
+      "shortName": "Scapula R",
+      "x": 0.15,
+      "z": -0.44,
+      "radius": 0.11,
+      "segmentWeightPct": 10,
+      "basePressureMmHg": 56,
+      "targetLiftAngleDeg": 18,
+      "recommendedLocalActuators": 4,
+      "liftOffsets": [
+        {
+          "dx": 0.14,
+          "dz": 0.01,
+          "role": "lift_cradle",
+          "tiltXDeg": 0,
+          "tiltZDeg": 18
+        },
+        {
+          "dx": -0.15,
+          "dz": 0,
+          "role": "lift_cradle",
+          "tiltXDeg": 0,
+          "tiltZDeg": -14
+        },
+        {
+          "dx": 0,
+          "dz": -0.15,
+          "role": "lift_ramp",
+          "tiltXDeg": 14,
+          "tiltZDeg": 4
+        },
+        {
+          "dx": 0.13,
+          "dz": 0.16,
+          "role": "lift_ramp",
+          "tiltXDeg": -14,
+          "tiltZDeg": 10
+        }
+      ],
+      "clinicalNote": "Bilateral thoracic bridging redistributes upper trunk mass onto ribcage musculature and inter-scapular soft tissue."
+    },
+    {
+      "id": "elbow_l",
+      "name": "Left Elbow (Olecranon)",
+      "shortName": "Elbow L",
+      "x": -0.32,
+      "z": -0.12,
+      "radius": 0.08,
+      "segmentWeightPct": 4.9,
+      "basePressureMmHg": 62,
+      "targetLiftAngleDeg": 22,
+      "recommendedLocalActuators": 3,
+      "liftOffsets": [
+        {
+          "dx": 0.04,
+          "dz": -0.16,
+          "role": "lift_cradle",
+          "tiltXDeg": 16,
+          "tiltZDeg": -12
+        },
+        {
+          "dx": 0.12,
+          "dz": 0.01,
+          "role": "lift_cradle",
+          "tiltXDeg": 0,
+          "tiltZDeg": 18
+        },
+        {
+          "dx": 0.02,
+          "dz": 0.15,
+          "role": "lift_ramp",
+          "tiltXDeg": -16,
+          "tiltZDeg": -8
+        }
+      ],
+      "clinicalNote": "Superficial olecranon bursa with minimal adipose padding; dual-joint proximal humeral and forearm cradling eliminates focal compression."
+    },
+    {
+      "id": "elbow_r",
+      "name": "Right Elbow (Olecranon)",
+      "shortName": "Elbow R",
+      "x": 0.32,
+      "z": -0.12,
+      "radius": 0.08,
+      "segmentWeightPct": 4.9,
+      "basePressureMmHg": 62,
+      "targetLiftAngleDeg": 22,
+      "recommendedLocalActuators": 3,
+      "liftOffsets": [
+        {
+          "dx": -0.04,
+          "dz": -0.16,
+          "role": "lift_cradle",
+          "tiltXDeg": 16,
+          "tiltZDeg": 12
+        },
+        {
+          "dx": -0.12,
+          "dz": 0.01,
+          "role": "lift_cradle",
+          "tiltXDeg": 0,
+          "tiltZDeg": -18
+        },
+        {
+          "dx": -0.02,
+          "dz": 0.15,
+          "role": "lift_ramp",
+          "tiltXDeg": -16,
+          "tiltZDeg": 8
+        }
+      ],
+      "clinicalNote": "High-curvature lateral limb segment requires articulated tip self-alignment to prevent tangential skin shear along the forearm."
+    },
+    {
+      "id": "sacrum",
+      "name": "Sacrum & Coccyx",
+      "shortName": "Sacrum",
+      "x": 0,
+      "z": 0.04,
+      "radius": 0.13,
+      "segmentWeightPct": 15,
+      "basePressureMmHg": 88,
+      "targetLiftAngleDeg": 22,
+      "recommendedLocalActuators": 5,
+      "liftOffsets": [
+        {
+          "dx": -0.17,
+          "dz": 0,
+          "role": "lift_cradle",
+          "tiltXDeg": 0,
+          "tiltZDeg": -20
+        },
+        {
+          "dx": 0.17,
+          "dz": 0,
+          "role": "lift_cradle",
+          "tiltXDeg": 0,
+          "tiltZDeg": 20
+        },
+        {
+          "dx": 0,
+          "dz": -0.17,
+          "role": "lift_ramp",
+          "tiltXDeg": 16,
+          "tiltZDeg": 0
+        },
+        {
+          "dx": -0.12,
+          "dz": 0.18,
+          "role": "lift_ramp",
+          "tiltXDeg": -18,
+          "tiltZDeg": -10
+        },
+        {
+          "dx": 0.12,
+          "dz": 0.18,
+          "role": "lift_ramp",
+          "tiltXDeg": -18,
+          "tiltZDeg": 10
+        }
+      ],
+      "clinicalNote": "Highest deep-tissue injury incidence site; requires 5-point gluteal, lumbar, and proximal thigh bridging around a deep central void."
+    },
+    {
+      "id": "heel_l",
+      "name": "Left Heel (Calcaneus)",
+      "shortName": "Heel L",
+      "x": -0.12,
+      "z": 0.8,
+      "radius": 0.08,
+      "segmentWeightPct": 6.4,
+      "basePressureMmHg": 96,
+      "targetLiftAngleDeg": 16,
+      "recommendedLocalActuators": 3,
+      "liftOffsets": [
+        {
+          "dx": 0,
+          "dz": -0.16,
+          "role": "lift_ramp",
+          "tiltXDeg": 16,
+          "tiltZDeg": 0
+        },
+        {
+          "dx": -0.1,
+          "dz": -0.06,
+          "role": "lift_cradle",
+          "tiltXDeg": 10,
+          "tiltZDeg": -14
+        },
+        {
+          "dx": 0.12,
+          "dz": -0.06,
+          "role": "lift_cradle",
+          "tiltXDeg": 10,
+          "tiltZDeg": 12
+        }
+      ],
+      "clinicalNote": "Small calcaneal contact area drives extreme interface pressure (>90 mmHg); gold-standard offloading floats the heel via gastrocnemius elevation."
+    },
+    {
+      "id": "heel_r",
+      "name": "Right Heel (Calcaneus)",
+      "shortName": "Heel R",
+      "x": 0.12,
+      "z": 0.8,
+      "radius": 0.08,
+      "segmentWeightPct": 6.4,
+      "basePressureMmHg": 96,
+      "targetLiftAngleDeg": 16,
+      "recommendedLocalActuators": 3,
+      "liftOffsets": [
+        {
+          "dx": 0,
+          "dz": -0.16,
+          "role": "lift_ramp",
+          "tiltXDeg": 16,
+          "tiltZDeg": 0
+        },
+        {
+          "dx": 0.1,
+          "dz": -0.06,
+          "role": "lift_cradle",
+          "tiltXDeg": 10,
+          "tiltZDeg": 14
+        },
+        {
+          "dx": -0.12,
+          "dz": -0.06,
+          "role": "lift_cradle",
+          "tiltXDeg": 10,
+          "tiltZDeg": -12
+        }
+      ],
+      "clinicalNote": "Elevated posterior calf bridge suspends the calcaneus free of mattress contact while cradling the Achilles tendon softly."
+    }
+  ],
+  "actuatorSweep": {
+    "elbow-demo": {
+      "name": "Elbow Single-Limb Offload",
+      "description": "Focused lateral-limb offloading protocol transitioning from unilateral right olecranon relief to bilateral elbow suspension.",
+      "rows": [
+        {
+          "actuatorCount": 4,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 6.5,
+          "worstStageProtectionScore": 4.2,
+          "peakActivePressureMmHg": 50.7,
+          "meanActivePressureMmHg": 49,
+          "meanPerfusionPct": 30.8,
+          "maxFinalDtiRisk": 78.5,
+          "worstFeasibility": "insufficient"
+        },
+        {
+          "actuatorCount": 6,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 6.5,
+          "worstStageProtectionScore": 4.2,
+          "peakActivePressureMmHg": 50.7,
+          "meanActivePressureMmHg": 49,
+          "meanPerfusionPct": 30.8,
+          "maxFinalDtiRisk": 78.5,
+          "worstFeasibility": "insufficient"
+        },
+        {
+          "actuatorCount": 8,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 6.5,
+          "worstStageProtectionScore": 4.2,
+          "peakActivePressureMmHg": 50.7,
+          "meanActivePressureMmHg": 49,
+          "meanPerfusionPct": 30.8,
+          "maxFinalDtiRisk": 78.5,
+          "worstFeasibility": "insufficient"
+        },
+        {
+          "actuatorCount": 10,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 6.5,
+          "worstStageProtectionScore": 4.2,
+          "peakActivePressureMmHg": 50.7,
+          "meanActivePressureMmHg": 49,
+          "meanPerfusionPct": 30.8,
+          "maxFinalDtiRisk": 78.5,
+          "worstFeasibility": "insufficient"
+        },
+        {
+          "actuatorCount": 12,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 6.5,
+          "worstStageProtectionScore": 4.2,
+          "peakActivePressureMmHg": 50.7,
+          "meanActivePressureMmHg": 49,
+          "meanPerfusionPct": 30.8,
+          "maxFinalDtiRisk": 78.5,
+          "worstFeasibility": "insufficient"
+        },
+        {
+          "actuatorCount": 14,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 6.5,
+          "worstStageProtectionScore": 4.2,
+          "peakActivePressureMmHg": 50.7,
+          "meanActivePressureMmHg": 49,
+          "meanPerfusionPct": 30.8,
+          "maxFinalDtiRisk": 78.5,
+          "worstFeasibility": "insufficient"
+        },
+        {
+          "actuatorCount": 16,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 65.6,
+          "worstStageProtectionScore": 64.3,
+          "peakActivePressureMmHg": 26.8,
+          "meanActivePressureMmHg": 24,
+          "meanPerfusionPct": 81.1,
+          "maxFinalDtiRisk": 0,
+          "worstFeasibility": "insufficient"
+        },
+        {
+          "actuatorCount": 18,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 65.6,
+          "worstStageProtectionScore": 64.3,
+          "peakActivePressureMmHg": 26.8,
+          "meanActivePressureMmHg": 24,
+          "meanPerfusionPct": 81.1,
+          "maxFinalDtiRisk": 0,
+          "worstFeasibility": "insufficient"
+        },
+        {
+          "actuatorCount": 20,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 65.6,
+          "worstStageProtectionScore": 64.3,
+          "peakActivePressureMmHg": 26.8,
+          "meanActivePressureMmHg": 24,
+          "meanPerfusionPct": 81.1,
+          "maxFinalDtiRisk": 0,
+          "worstFeasibility": "insufficient"
+        },
+        {
+          "actuatorCount": 22,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 99.7,
+          "worstStageProtectionScore": 99.7,
+          "peakActivePressureMmHg": 10.5,
+          "meanActivePressureMmHg": 8.8,
+          "meanPerfusionPct": 99,
+          "maxFinalDtiRisk": 0,
+          "worstFeasibility": "optimal"
+        },
+        {
+          "actuatorCount": 24,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 99.7,
+          "worstStageProtectionScore": 99.7,
+          "peakActivePressureMmHg": 10.5,
+          "meanActivePressureMmHg": 8.8,
+          "meanPerfusionPct": 99,
+          "maxFinalDtiRisk": 0,
+          "worstFeasibility": "optimal"
+        },
+        {
+          "actuatorCount": 26,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 99.7,
+          "worstStageProtectionScore": 99.7,
+          "peakActivePressureMmHg": 10.5,
+          "meanActivePressureMmHg": 8.8,
+          "meanPerfusionPct": 99,
+          "maxFinalDtiRisk": 0,
+          "worstFeasibility": "optimal"
+        },
+        {
+          "actuatorCount": 28,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 99.9,
+          "worstStageProtectionScore": 99.9,
+          "peakActivePressureMmHg": 6.8,
+          "meanActivePressureMmHg": 6.8,
+          "meanPerfusionPct": 99.6,
+          "maxFinalDtiRisk": 0,
+          "worstFeasibility": "optimal"
+        },
+        {
+          "actuatorCount": 30,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 99.9,
+          "worstStageProtectionScore": 99.9,
+          "peakActivePressureMmHg": 6.8,
+          "meanActivePressureMmHg": 6.8,
+          "meanPerfusionPct": 99.6,
+          "maxFinalDtiRisk": 0,
+          "worstFeasibility": "optimal"
+        },
+        {
+          "actuatorCount": 32,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 99.9,
+          "worstStageProtectionScore": 99.9,
+          "peakActivePressureMmHg": 6.8,
+          "meanActivePressureMmHg": 6.8,
+          "meanPerfusionPct": 99.6,
+          "maxFinalDtiRisk": 0,
+          "worstFeasibility": "optimal"
+        },
+        {
+          "actuatorCount": 34,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 99.9,
+          "worstStageProtectionScore": 99.9,
+          "peakActivePressureMmHg": 6.8,
+          "meanActivePressureMmHg": 6.8,
+          "meanPerfusionPct": 99.6,
+          "maxFinalDtiRisk": 0,
+          "worstFeasibility": "optimal"
+        },
+        {
+          "actuatorCount": 36,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 99.9,
+          "worstStageProtectionScore": 99.9,
+          "peakActivePressureMmHg": 6.8,
+          "meanActivePressureMmHg": 6.8,
+          "meanPerfusionPct": 99.6,
+          "maxFinalDtiRisk": 0,
+          "worstFeasibility": "optimal"
+        }
+      ]
+    },
+    "supine-classic": {
+      "name": "Classic Supine Progression",
+      "description": "Standard sequential ICU pressure redistribution cycling through sacrum, calcaneal heels, scapulae, and occiput over an 8-hour shift.",
+      "rows": [
+        {
+          "actuatorCount": 4,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 15.2,
+          "worstStageProtectionScore": 3.9,
+          "peakActivePressureMmHg": 96,
+          "meanActivePressureMmHg": 57.4,
+          "meanPerfusionPct": 32.9,
+          "maxFinalDtiRisk": 100,
+          "worstFeasibility": "insufficient"
+        },
+        {
+          "actuatorCount": 6,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 15.7,
+          "worstStageProtectionScore": 4.9,
+          "peakActivePressureMmHg": 76.4,
+          "meanActivePressureMmHg": 51.4,
+          "meanPerfusionPct": 34.4,
+          "maxFinalDtiRisk": 100,
+          "worstFeasibility": "insufficient"
+        },
+        {
+          "actuatorCount": 8,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 31.8,
+          "worstStageProtectionScore": 14.5,
+          "peakActivePressureMmHg": 76.4,
+          "meanActivePressureMmHg": 44.1,
+          "meanPerfusionPct": 50,
+          "maxFinalDtiRisk": 100,
+          "worstFeasibility": "insufficient"
+        },
+        {
+          "actuatorCount": 10,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 54.6,
+          "worstStageProtectionScore": 16.9,
+          "peakActivePressureMmHg": 50.1,
+          "meanActivePressureMmHg": 29.4,
+          "meanPerfusionPct": 68.8,
+          "maxFinalDtiRisk": 41.1,
+          "worstFeasibility": "insufficient"
+        },
+        {
+          "actuatorCount": 12,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 61.6,
+          "worstStageProtectionScore": 45,
+          "peakActivePressureMmHg": 38.3,
+          "meanActivePressureMmHg": 26.3,
+          "meanPerfusionPct": 74.7,
+          "maxFinalDtiRisk": 7,
+          "worstFeasibility": "insufficient"
+        },
+        {
+          "actuatorCount": 14,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 77.1,
+          "worstStageProtectionScore": 45,
+          "peakActivePressureMmHg": 38.3,
+          "meanActivePressureMmHg": 20,
+          "meanPerfusionPct": 82.1,
+          "maxFinalDtiRisk": 7,
+          "worstFeasibility": "insufficient"
+        },
+        {
+          "actuatorCount": 16,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 77.1,
+          "worstStageProtectionScore": 45,
+          "peakActivePressureMmHg": 38.3,
+          "meanActivePressureMmHg": 20,
+          "meanPerfusionPct": 82.1,
+          "maxFinalDtiRisk": 7,
+          "worstFeasibility": "insufficient"
+        },
+        {
+          "actuatorCount": 18,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 85.9,
+          "worstStageProtectionScore": 45,
+          "peakActivePressureMmHg": 38.3,
+          "meanActivePressureMmHg": 16,
+          "meanPerfusionPct": 88.9,
+          "maxFinalDtiRisk": 7,
+          "worstFeasibility": "insufficient"
+        },
+        {
+          "actuatorCount": 20,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 92.3,
+          "worstStageProtectionScore": 70.3,
+          "peakActivePressureMmHg": 31.6,
+          "meanActivePressureMmHg": 13.6,
+          "meanPerfusionPct": 93.1,
+          "maxFinalDtiRisk": 0,
+          "worstFeasibility": "marginal"
+        },
+        {
+          "actuatorCount": 22,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 95.9,
+          "worstStageProtectionScore": 85,
+          "peakActivePressureMmHg": 20.8,
+          "meanActivePressureMmHg": 11.8,
+          "meanPerfusionPct": 96.8,
+          "maxFinalDtiRisk": 0,
+          "worstFeasibility": "marginal"
+        },
+        {
+          "actuatorCount": 24,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 99.5,
+          "worstStageProtectionScore": 99.5,
+          "peakActivePressureMmHg": 11.3,
+          "meanActivePressureMmHg": 10.2,
+          "meanPerfusionPct": 98.5,
+          "maxFinalDtiRisk": 0,
+          "worstFeasibility": "optimal"
+        },
+        {
+          "actuatorCount": 26,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 99.6,
+          "worstStageProtectionScore": 99.5,
+          "peakActivePressureMmHg": 11.3,
+          "meanActivePressureMmHg": 9.6,
+          "meanPerfusionPct": 98.8,
+          "maxFinalDtiRisk": 0,
+          "worstFeasibility": "optimal"
+        },
+        {
+          "actuatorCount": 28,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 99.6,
+          "worstStageProtectionScore": 99.5,
+          "peakActivePressureMmHg": 11.3,
+          "meanActivePressureMmHg": 9.6,
+          "meanPerfusionPct": 98.8,
+          "maxFinalDtiRisk": 0,
+          "worstFeasibility": "optimal"
+        },
+        {
+          "actuatorCount": 30,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 99.6,
+          "worstStageProtectionScore": 99.5,
+          "peakActivePressureMmHg": 11.3,
+          "meanActivePressureMmHg": 9.6,
+          "meanPerfusionPct": 98.8,
+          "maxFinalDtiRisk": 0,
+          "worstFeasibility": "optimal"
+        },
+        {
+          "actuatorCount": 32,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 99.6,
+          "worstStageProtectionScore": 99.5,
+          "peakActivePressureMmHg": 11.3,
+          "meanActivePressureMmHg": 9.5,
+          "meanPerfusionPct": 98.8,
+          "maxFinalDtiRisk": 0,
+          "worstFeasibility": "optimal"
+        },
+        {
+          "actuatorCount": 34,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 99.6,
+          "worstStageProtectionScore": 99.5,
+          "peakActivePressureMmHg": 11.3,
+          "meanActivePressureMmHg": 9.5,
+          "meanPerfusionPct": 98.8,
+          "maxFinalDtiRisk": 0,
+          "worstFeasibility": "optimal"
+        },
+        {
+          "actuatorCount": 36,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 99.6,
+          "worstStageProtectionScore": 99.5,
+          "peakActivePressureMmHg": 11.3,
+          "meanActivePressureMmHg": 9.5,
+          "meanPerfusionPct": 98.8,
+          "maxFinalDtiRisk": 0,
+          "worstFeasibility": "optimal"
+        }
+      ]
+    },
+    "icu-cascade": {
+      "name": "High-Risk ICU Multi-Site Stress Test",
+      "description": "Progressive multi-site ischemia stress test escalating to simultaneous full-body 8-zone offloading to evaluate actuator capacity limits.",
+      "rows": [
+        {
+          "actuatorCount": 4,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 2.1,
+          "worstStageProtectionScore": 0,
+          "peakActivePressureMmHg": 96,
+          "meanActivePressureMmHg": 69.9,
+          "meanPerfusionPct": 21.2,
+          "maxFinalDtiRisk": 100,
+          "worstFeasibility": "insufficient"
+        },
+        {
+          "actuatorCount": 6,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 2.5,
+          "worstStageProtectionScore": 0,
+          "peakActivePressureMmHg": 79.5,
+          "meanActivePressureMmHg": 61.3,
+          "meanPerfusionPct": 23.3,
+          "maxFinalDtiRisk": 100,
+          "worstFeasibility": "insufficient"
+        },
+        {
+          "actuatorCount": 8,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 10.1,
+          "worstStageProtectionScore": 5.6,
+          "peakActivePressureMmHg": 79.5,
+          "meanActivePressureMmHg": 57.7,
+          "meanPerfusionPct": 30.9,
+          "maxFinalDtiRisk": 100,
+          "worstFeasibility": "insufficient"
+        },
+        {
+          "actuatorCount": 10,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 31.6,
+          "worstStageProtectionScore": 22.6,
+          "peakActivePressureMmHg": 62,
+          "meanActivePressureMmHg": 40.1,
+          "meanPerfusionPct": 50.2,
+          "maxFinalDtiRisk": 100,
+          "worstFeasibility": "insufficient"
+        },
+        {
+          "actuatorCount": 12,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 35.3,
+          "worstStageProtectionScore": 26.3,
+          "peakActivePressureMmHg": 62,
+          "meanActivePressureMmHg": 38.6,
+          "meanPerfusionPct": 53.2,
+          "maxFinalDtiRisk": 100,
+          "worstFeasibility": "insufficient"
+        },
+        {
+          "actuatorCount": 14,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 43,
+          "worstStageProtectionScore": 33.1,
+          "peakActivePressureMmHg": 50.7,
+          "meanActivePressureMmHg": 34.4,
+          "meanPerfusionPct": 57.8,
+          "maxFinalDtiRisk": 80.3,
+          "worstFeasibility": "insufficient"
+        },
+        {
+          "actuatorCount": 16,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 47,
+          "worstStageProtectionScore": 39.6,
+          "peakActivePressureMmHg": 46.4,
+          "meanActivePressureMmHg": 32,
+          "meanPerfusionPct": 60.9,
+          "maxFinalDtiRisk": 52.6,
+          "worstFeasibility": "insufficient"
+        },
+        {
+          "actuatorCount": 18,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 71.2,
+          "worstStageProtectionScore": 52.9,
+          "peakActivePressureMmHg": 46.4,
+          "meanActivePressureMmHg": 22,
+          "meanPerfusionPct": 79.3,
+          "maxFinalDtiRisk": 52.6,
+          "worstFeasibility": "insufficient"
+        },
+        {
+          "actuatorCount": 20,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 76,
+          "worstStageProtectionScore": 65.4,
+          "peakActivePressureMmHg": 46.4,
+          "meanActivePressureMmHg": 20.7,
+          "meanPerfusionPct": 81.3,
+          "maxFinalDtiRisk": 52.6,
+          "worstFeasibility": "marginal"
+        },
+        {
+          "actuatorCount": 22,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 85.4,
+          "worstStageProtectionScore": 74,
+          "peakActivePressureMmHg": 44.3,
+          "meanActivePressureMmHg": 16.7,
+          "meanPerfusionPct": 89.6,
+          "maxFinalDtiRisk": 27,
+          "worstFeasibility": "marginal"
+        },
+        {
+          "actuatorCount": 24,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 86.3,
+          "worstStageProtectionScore": 76.7,
+          "peakActivePressureMmHg": 44.3,
+          "meanActivePressureMmHg": 15.8,
+          "meanPerfusionPct": 90.4,
+          "maxFinalDtiRisk": 27,
+          "worstFeasibility": "marginal"
+        },
+        {
+          "actuatorCount": 26,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 86.3,
+          "worstStageProtectionScore": 76.8,
+          "peakActivePressureMmHg": 44.3,
+          "meanActivePressureMmHg": 15.6,
+          "meanPerfusionPct": 90.4,
+          "maxFinalDtiRisk": 27,
+          "worstFeasibility": "marginal"
+        },
+        {
+          "actuatorCount": 28,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 94.8,
+          "worstStageProtectionScore": 89.5,
+          "peakActivePressureMmHg": 22.5,
+          "meanActivePressureMmHg": 11.8,
+          "meanPerfusionPct": 96.3,
+          "maxFinalDtiRisk": 0,
+          "worstFeasibility": "marginal"
+        },
+        {
+          "actuatorCount": 30,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 98.2,
+          "worstStageProtectionScore": 95.4,
+          "peakActivePressureMmHg": 20.3,
+          "meanActivePressureMmHg": 10.4,
+          "meanPerfusionPct": 97.6,
+          "maxFinalDtiRisk": 0,
+          "worstFeasibility": "optimal"
+        },
+        {
+          "actuatorCount": 32,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 98.2,
+          "worstStageProtectionScore": 95.4,
+          "peakActivePressureMmHg": 20.3,
+          "meanActivePressureMmHg": 10.4,
+          "meanPerfusionPct": 97.6,
+          "maxFinalDtiRisk": 0,
+          "worstFeasibility": "optimal"
+        },
+        {
+          "actuatorCount": 34,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 98.2,
+          "worstStageProtectionScore": 95.4,
+          "peakActivePressureMmHg": 20.3,
+          "meanActivePressureMmHg": 10.4,
+          "meanPerfusionPct": 97.6,
+          "maxFinalDtiRisk": 0,
+          "worstFeasibility": "optimal"
+        },
+        {
+          "actuatorCount": 36,
+          "jointsPerActuator": 2,
+          "meanProtectionScore": 98.2,
+          "worstStageProtectionScore": 95.4,
+          "peakActivePressureMmHg": 20.3,
+          "meanActivePressureMmHg": 10.4,
+          "meanPerfusionPct": 97.6,
+          "maxFinalDtiRisk": 0,
+          "worstFeasibility": "optimal"
+        }
+      ]
+    }
+  },
+  "jointAblation": {
+    "elbow-demo": [
+      {
+        "actuatorCount": 24,
+        "jointsPerActuator": 1,
+        "meanProtectionScore": 60.1,
+        "worstStageProtectionScore": 59.8,
+        "peakActivePressureMmHg": 31.9,
+        "meanActivePressureMmHg": 30.4,
+        "meanPerfusionPct": 67.3,
+        "maxFinalDtiRisk": 0,
+        "worstFeasibility": "marginal",
+        "maxTiltDeg": 14,
+        "shearPenaltyMmHg": 7,
+        "motorsPerActuator": 1,
+        "bucklingRisk": "None",
+        "padSelfAlignment": "Rigid (High Edge Shear)"
+      },
+      {
+        "actuatorCount": 24,
+        "jointsPerActuator": 2,
+        "meanProtectionScore": 99.7,
+        "worstStageProtectionScore": 99.7,
+        "peakActivePressureMmHg": 10.5,
+        "meanActivePressureMmHg": 8.8,
+        "meanPerfusionPct": 99,
+        "maxFinalDtiRisk": 0,
+        "worstFeasibility": "optimal",
+        "maxTiltDeg": 24,
+        "shearPenaltyMmHg": 0,
+        "motorsPerActuator": 3,
+        "bucklingRisk": "Low (2-Joint Parallel/Gimbal)",
+        "padSelfAlignment": "Passive Self-Aligning Ball Tip"
+      },
+      {
+        "actuatorCount": 24,
+        "jointsPerActuator": 3,
+        "meanProtectionScore": 99.9,
+        "worstStageProtectionScore": 99.9,
+        "peakActivePressureMmHg": 6.9,
+        "meanActivePressureMmHg": 6.2,
+        "meanPerfusionPct": 99.7,
+        "maxFinalDtiRisk": 0,
+        "worstFeasibility": "optimal",
+        "maxTiltDeg": 28,
+        "shearPenaltyMmHg": -1.5,
+        "motorsPerActuator": 5,
+        "bucklingRisk": "Moderate-High if Serial Passive",
+        "padSelfAlignment": "Articulated Dual-Link (+Marginal Gain)"
+      }
+    ],
+    "supine-classic": [
+      {
+        "actuatorCount": 24,
+        "jointsPerActuator": 1,
+        "meanProtectionScore": 49.4,
+        "worstStageProtectionScore": 37.5,
+        "peakActivePressureMmHg": 42.8,
+        "meanActivePressureMmHg": 34.8,
+        "meanPerfusionPct": 57.2,
+        "maxFinalDtiRisk": 25.6,
+        "worstFeasibility": "marginal",
+        "maxTiltDeg": 14,
+        "shearPenaltyMmHg": 7,
+        "motorsPerActuator": 1,
+        "bucklingRisk": "None",
+        "padSelfAlignment": "Rigid (High Edge Shear)"
+      },
+      {
+        "actuatorCount": 24,
+        "jointsPerActuator": 2,
+        "meanProtectionScore": 99.5,
+        "worstStageProtectionScore": 99.5,
+        "peakActivePressureMmHg": 11.3,
+        "meanActivePressureMmHg": 10.2,
+        "meanPerfusionPct": 98.5,
+        "maxFinalDtiRisk": 0,
+        "worstFeasibility": "optimal",
+        "maxTiltDeg": 24,
+        "shearPenaltyMmHg": 0,
+        "motorsPerActuator": 3,
+        "bucklingRisk": "Low (2-Joint Parallel/Gimbal)",
+        "padSelfAlignment": "Passive Self-Aligning Ball Tip"
+      },
+      {
+        "actuatorCount": 24,
+        "jointsPerActuator": 3,
+        "meanProtectionScore": 99.8,
+        "worstStageProtectionScore": 99.7,
+        "peakActivePressureMmHg": 9.1,
+        "meanActivePressureMmHg": 8.2,
+        "meanPerfusionPct": 99.3,
+        "maxFinalDtiRisk": 0,
+        "worstFeasibility": "optimal",
+        "maxTiltDeg": 28,
+        "shearPenaltyMmHg": -1.5,
+        "motorsPerActuator": 5,
+        "bucklingRisk": "Moderate-High if Serial Passive",
+        "padSelfAlignment": "Articulated Dual-Link (+Marginal Gain)"
+      }
+    ],
+    "icu-cascade": [
+      {
+        "actuatorCount": 24,
+        "jointsPerActuator": 1,
+        "meanProtectionScore": 36.5,
+        "worstStageProtectionScore": 34,
+        "peakActivePressureMmHg": 55.9,
+        "meanActivePressureMmHg": 40.1,
+        "meanPerfusionPct": 47.3,
+        "maxFinalDtiRisk": 99.5,
+        "worstFeasibility": "marginal",
+        "maxTiltDeg": 14,
+        "shearPenaltyMmHg": 7,
+        "motorsPerActuator": 1,
+        "bucklingRisk": "None",
+        "padSelfAlignment": "Rigid (High Edge Shear)"
+      },
+      {
+        "actuatorCount": 24,
+        "jointsPerActuator": 2,
+        "meanProtectionScore": 86.3,
+        "worstStageProtectionScore": 76.7,
+        "peakActivePressureMmHg": 44.3,
+        "meanActivePressureMmHg": 15.8,
+        "meanPerfusionPct": 90.4,
+        "maxFinalDtiRisk": 27,
+        "worstFeasibility": "marginal",
+        "maxTiltDeg": 24,
+        "shearPenaltyMmHg": 0,
+        "motorsPerActuator": 3,
+        "bucklingRisk": "Low (2-Joint Parallel/Gimbal)",
+        "padSelfAlignment": "Passive Self-Aligning Ball Tip"
+      },
+      {
+        "actuatorCount": 24,
+        "jointsPerActuator": 3,
+        "meanProtectionScore": 88.7,
+        "worstStageProtectionScore": 78.3,
+        "peakActivePressureMmHg": 42.1,
+        "meanActivePressureMmHg": 13.5,
+        "meanPerfusionPct": 92.6,
+        "maxFinalDtiRisk": 19.4,
+        "worstFeasibility": "marginal",
+        "maxTiltDeg": 28,
+        "shearPenaltyMmHg": -1.5,
+        "motorsPerActuator": 5,
+        "bucklingRisk": "Moderate-High if Serial Passive",
+        "padSelfAlignment": "Articulated Dual-Link (+Marginal Gain)"
+      }
+    ]
+  },
+  "timeSeries8hr": {
+    "staticMattress": [
+      {
+        "timeHrs": 0,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 16,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0
+      },
+      {
+        "timeHrs": 0.25,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 40.8,
+        "heelRPressureMmHg": 16,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 40.8
+      },
+      {
+        "timeHrs": 0.5,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 81.6,
+        "heelRPressureMmHg": 16,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 81.6
+      },
+      {
+        "timeHrs": 0.75,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 100,
+        "heelRPressureMmHg": 16,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 100
+      },
+      {
+        "timeHrs": 1,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 100,
+        "heelRPressureMmHg": 16,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 100
+      },
+      {
+        "timeHrs": 1.25,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 100,
+        "heelRPressureMmHg": 16,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 100
+      },
+      {
+        "timeHrs": 1.5,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 100,
+        "heelRPressureMmHg": 16,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 100
+      },
+      {
+        "timeHrs": 1.75,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 100,
+        "heelRPressureMmHg": 16,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 100
+      },
+      {
+        "timeHrs": 2,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 100,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 49.3,
+        "maxZoneDtiRisk": 100
+      },
+      {
+        "timeHrs": 2.25,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 100,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 98.6,
+        "maxZoneDtiRisk": 100
+      },
+      {
+        "timeHrs": 2.5,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 100,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 100,
+        "maxZoneDtiRisk": 100
+      },
+      {
+        "timeHrs": 2.75,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 100,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 100,
+        "maxZoneDtiRisk": 100
+      },
+      {
+        "timeHrs": 3,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 100,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 100,
+        "maxZoneDtiRisk": 100
+      },
+      {
+        "timeHrs": 3.25,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 100,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 100,
+        "maxZoneDtiRisk": 100
+      },
+      {
+        "timeHrs": 3.5,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 100,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 100,
+        "maxZoneDtiRisk": 100
+      },
+      {
+        "timeHrs": 3.75,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 100,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 100,
+        "maxZoneDtiRisk": 100
+      },
+      {
+        "timeHrs": 4,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 100,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 100,
+        "maxZoneDtiRisk": 100
+      },
+      {
+        "timeHrs": 4.25,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 100,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 100,
+        "maxZoneDtiRisk": 100
+      },
+      {
+        "timeHrs": 4.5,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 100,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 100,
+        "maxZoneDtiRisk": 100
+      },
+      {
+        "timeHrs": 4.75,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 100,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 100,
+        "maxZoneDtiRisk": 100
+      },
+      {
+        "timeHrs": 5,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 100,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 100,
+        "maxZoneDtiRisk": 100
+      },
+      {
+        "timeHrs": 5.25,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 100,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 100,
+        "maxZoneDtiRisk": 100
+      },
+      {
+        "timeHrs": 5.5,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 100,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 100,
+        "maxZoneDtiRisk": 100
+      },
+      {
+        "timeHrs": 5.75,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 100,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 100,
+        "maxZoneDtiRisk": 100
+      },
+      {
+        "timeHrs": 6,
+        "sacrumPressureMmHg": 16,
+        "sacrumDtiRisk": 98.5,
+        "heelRPressureMmHg": 16,
+        "heelRDtiRisk": 98.5,
+        "maxZoneDtiRisk": 98.5
+      },
+      {
+        "timeHrs": 6.25,
+        "sacrumPressureMmHg": 16,
+        "sacrumDtiRisk": 97,
+        "heelRPressureMmHg": 16,
+        "heelRDtiRisk": 97,
+        "maxZoneDtiRisk": 97
+      },
+      {
+        "timeHrs": 6.5,
+        "sacrumPressureMmHg": 16,
+        "sacrumDtiRisk": 95.5,
+        "heelRPressureMmHg": 16,
+        "heelRDtiRisk": 95.5,
+        "maxZoneDtiRisk": 95.5
+      },
+      {
+        "timeHrs": 6.75,
+        "sacrumPressureMmHg": 16,
+        "sacrumDtiRisk": 94,
+        "heelRPressureMmHg": 16,
+        "heelRDtiRisk": 94,
+        "maxZoneDtiRisk": 94
+      },
+      {
+        "timeHrs": 7,
+        "sacrumPressureMmHg": 16,
+        "sacrumDtiRisk": 92.5,
+        "heelRPressureMmHg": 16,
+        "heelRDtiRisk": 92.5,
+        "maxZoneDtiRisk": 92.5
+      },
+      {
+        "timeHrs": 7.25,
+        "sacrumPressureMmHg": 16,
+        "sacrumDtiRisk": 91,
+        "heelRPressureMmHg": 16,
+        "heelRDtiRisk": 91,
+        "maxZoneDtiRisk": 91
+      },
+      {
+        "timeHrs": 7.5,
+        "sacrumPressureMmHg": 16,
+        "sacrumDtiRisk": 89.5,
+        "heelRPressureMmHg": 16,
+        "heelRDtiRisk": 89.5,
+        "maxZoneDtiRisk": 89.5
+      },
+      {
+        "timeHrs": 7.75,
+        "sacrumPressureMmHg": 16,
+        "sacrumDtiRisk": 88,
+        "heelRPressureMmHg": 16,
+        "heelRDtiRisk": 88,
+        "maxZoneDtiRisk": 88
+      }
+    ],
+    "x8": [
+      {
+        "timeHrs": 0,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 7.9
+      },
+      {
+        "timeHrs": 0.25,
+        "sacrumPressureMmHg": 23.1,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 67.6
+      },
+      {
+        "timeHrs": 0.5,
+        "sacrumPressureMmHg": 23.8,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 66.1
+      },
+      {
+        "timeHrs": 0.75,
+        "sacrumPressureMmHg": 23.1,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 67.6
+      },
+      {
+        "timeHrs": 1,
+        "sacrumPressureMmHg": 23.6,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 66.5
+      },
+      {
+        "timeHrs": 1.25,
+        "sacrumPressureMmHg": 24.3,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 65.1
+      },
+      {
+        "timeHrs": 1.5,
+        "sacrumPressureMmHg": 23.1,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 67.6
+      },
+      {
+        "timeHrs": 1.75,
+        "sacrumPressureMmHg": 23.1,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 67.6
+      },
+      {
+        "timeHrs": 2,
+        "sacrumPressureMmHg": 23.1,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 74.9,
+        "heelRDtiRisk": 10.9,
+        "maxZoneDtiRisk": 10.9,
+        "protectionScore": 37.2
+      },
+      {
+        "timeHrs": 2.25,
+        "sacrumPressureMmHg": 23.5,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 77.3,
+        "heelRDtiRisk": 39,
+        "maxZoneDtiRisk": 39,
+        "protectionScore": 33.8
+      },
+      {
+        "timeHrs": 2.5,
+        "sacrumPressureMmHg": 23.1,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 78.2,
+        "heelRDtiRisk": 70.7,
+        "maxZoneDtiRisk": 70.7,
+        "protectionScore": 31.1
+      },
+      {
+        "timeHrs": 2.75,
+        "sacrumPressureMmHg": 23.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 74.9,
+        "heelRDtiRisk": 98.1,
+        "maxZoneDtiRisk": 98.1,
+        "protectionScore": 27.9
+      },
+      {
+        "timeHrs": 3,
+        "sacrumPressureMmHg": 24.2,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 74.9,
+        "heelRDtiRisk": 100,
+        "maxZoneDtiRisk": 100,
+        "protectionScore": 27.1
+      },
+      {
+        "timeHrs": 3.25,
+        "sacrumPressureMmHg": 23.1,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 79.7,
+        "heelRDtiRisk": 100,
+        "maxZoneDtiRisk": 100,
+        "protectionScore": 28.1
+      },
+      {
+        "timeHrs": 3.5,
+        "sacrumPressureMmHg": 23.1,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 74.9,
+        "heelRDtiRisk": 100,
+        "maxZoneDtiRisk": 100,
+        "protectionScore": 28.3
+      },
+      {
+        "timeHrs": 3.75,
+        "sacrumPressureMmHg": 23.1,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 74.9,
+        "heelRDtiRisk": 100,
+        "maxZoneDtiRisk": 100,
+        "protectionScore": 28.3
+      },
+      {
+        "timeHrs": 4,
+        "sacrumPressureMmHg": 23.3,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 77.6,
+        "heelRDtiRisk": 100,
+        "maxZoneDtiRisk": 100,
+        "protectionScore": 28
+      },
+      {
+        "timeHrs": 4.25,
+        "sacrumPressureMmHg": 23.1,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 77.9,
+        "heelRDtiRisk": 100,
+        "maxZoneDtiRisk": 100,
+        "protectionScore": 19
+      },
+      {
+        "timeHrs": 4.5,
+        "sacrumPressureMmHg": 23.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 74.9,
+        "heelRDtiRisk": 100,
+        "maxZoneDtiRisk": 100,
+        "protectionScore": 16.7
+      },
+      {
+        "timeHrs": 4.75,
+        "sacrumPressureMmHg": 24.3,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 74.9,
+        "heelRDtiRisk": 100,
+        "maxZoneDtiRisk": 100,
+        "protectionScore": 14.5
+      },
+      {
+        "timeHrs": 5,
+        "sacrumPressureMmHg": 23.1,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 79.7,
+        "heelRDtiRisk": 100,
+        "maxZoneDtiRisk": 100,
+        "protectionScore": 15.1
+      },
+      {
+        "timeHrs": 5.25,
+        "sacrumPressureMmHg": 23.1,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 74.9,
+        "heelRDtiRisk": 100,
+        "maxZoneDtiRisk": 100,
+        "protectionScore": 15.1
+      },
+      {
+        "timeHrs": 5.5,
+        "sacrumPressureMmHg": 23.1,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 74.9,
+        "heelRDtiRisk": 100,
+        "maxZoneDtiRisk": 100,
+        "protectionScore": 15.2
+      },
+      {
+        "timeHrs": 5.75,
+        "sacrumPressureMmHg": 23.1,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 77.9,
+        "heelRDtiRisk": 100,
+        "maxZoneDtiRisk": 100,
+        "protectionScore": 15.1
+      },
+      {
+        "timeHrs": 6,
+        "sacrumPressureMmHg": 23.1,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 77.6,
+        "heelRDtiRisk": 100,
+        "maxZoneDtiRisk": 100,
+        "protectionScore": 15
+      },
+      {
+        "timeHrs": 6.25,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 98.5,
+        "maxZoneDtiRisk": 98.5,
+        "protectionScore": 20.6
+      },
+      {
+        "timeHrs": 6.5,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 97,
+        "maxZoneDtiRisk": 97,
+        "protectionScore": 21.4
+      },
+      {
+        "timeHrs": 6.75,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 95.5,
+        "maxZoneDtiRisk": 95.5,
+        "protectionScore": 20
+      },
+      {
+        "timeHrs": 7,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 94,
+        "maxZoneDtiRisk": 94,
+        "protectionScore": 18.3
+      },
+      {
+        "timeHrs": 7.25,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 92.5,
+        "maxZoneDtiRisk": 92.5,
+        "protectionScore": 18.5
+      },
+      {
+        "timeHrs": 7.5,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 91,
+        "maxZoneDtiRisk": 91,
+        "protectionScore": 18.4
+      },
+      {
+        "timeHrs": 7.75,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 89.5,
+        "maxZoneDtiRisk": 89.5,
+        "protectionScore": 16.5
+      }
+    ],
+    "x16": [
+      {
+        "timeHrs": 0,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 7.9
+      },
+      {
+        "timeHrs": 0.25,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.6
+      },
+      {
+        "timeHrs": 0.5,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.6
+      },
+      {
+        "timeHrs": 0.75,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.6
+      },
+      {
+        "timeHrs": 1,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.6
+      },
+      {
+        "timeHrs": 1.25,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.6
+      },
+      {
+        "timeHrs": 1.5,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.6
+      },
+      {
+        "timeHrs": 1.75,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.6
+      },
+      {
+        "timeHrs": 2,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 11.3,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.5
+      },
+      {
+        "timeHrs": 2.25,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 11.3,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.5
+      },
+      {
+        "timeHrs": 2.5,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 16.9,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 96.6
+      },
+      {
+        "timeHrs": 2.75,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 11.3,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.5
+      },
+      {
+        "timeHrs": 3,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 11.3,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.5
+      },
+      {
+        "timeHrs": 3.25,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 14.4,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 98.9
+      },
+      {
+        "timeHrs": 3.5,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 13.1,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.3
+      },
+      {
+        "timeHrs": 3.75,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 11.3,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.5
+      },
+      {
+        "timeHrs": 4,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 11.3,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.5
+      },
+      {
+        "timeHrs": 4.25,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 38.2,
+        "heelRDtiRisk": 1.6,
+        "maxZoneDtiRisk": 1.6,
+        "protectionScore": 59.2
+      },
+      {
+        "timeHrs": 4.5,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 34.8,
+        "heelRDtiRisk": 1.7,
+        "maxZoneDtiRisk": 1.7,
+        "protectionScore": 64.2
+      },
+      {
+        "timeHrs": 4.75,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 34.8,
+        "heelRDtiRisk": 1.9,
+        "maxZoneDtiRisk": 1.9,
+        "protectionScore": 64.6
+      },
+      {
+        "timeHrs": 5,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 41.4,
+        "heelRDtiRisk": 3,
+        "maxZoneDtiRisk": 3,
+        "protectionScore": 59.9
+      },
+      {
+        "timeHrs": 5.25,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 34.8,
+        "heelRDtiRisk": 3.5,
+        "maxZoneDtiRisk": 3.5,
+        "protectionScore": 60
+      },
+      {
+        "timeHrs": 5.5,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 34.8,
+        "heelRDtiRisk": 3.8,
+        "maxZoneDtiRisk": 3.8,
+        "protectionScore": 64.4
+      },
+      {
+        "timeHrs": 5.75,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 37.3,
+        "heelRDtiRisk": 4.1,
+        "maxZoneDtiRisk": 4.1,
+        "protectionScore": 62.6
+      },
+      {
+        "timeHrs": 6,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 37.6,
+        "heelRDtiRisk": 5.3,
+        "maxZoneDtiRisk": 5.3,
+        "protectionScore": 58.8
+      },
+      {
+        "timeHrs": 6.25,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 3.8,
+        "maxZoneDtiRisk": 3.8,
+        "protectionScore": 48.3
+      },
+      {
+        "timeHrs": 6.5,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 2.3,
+        "maxZoneDtiRisk": 2.3,
+        "protectionScore": 48.5
+      },
+      {
+        "timeHrs": 6.75,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0.8,
+        "maxZoneDtiRisk": 2.4,
+        "protectionScore": 43.7
+      },
+      {
+        "timeHrs": 7,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 3.5,
+        "protectionScore": 48.3
+      },
+      {
+        "timeHrs": 7.25,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 4.6,
+        "protectionScore": 48.1
+      },
+      {
+        "timeHrs": 7.5,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 5.1,
+        "protectionScore": 44.8
+      },
+      {
+        "timeHrs": 7.75,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 5.9,
+        "protectionScore": 46.6
+      }
+    ],
+    "x24": [
+      {
+        "timeHrs": 0,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 7.9
+      },
+      {
+        "timeHrs": 0.25,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.6
+      },
+      {
+        "timeHrs": 0.5,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.6
+      },
+      {
+        "timeHrs": 0.75,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.6
+      },
+      {
+        "timeHrs": 1,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.6
+      },
+      {
+        "timeHrs": 1.25,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.6
+      },
+      {
+        "timeHrs": 1.5,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.6
+      },
+      {
+        "timeHrs": 1.75,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.6
+      },
+      {
+        "timeHrs": 2,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 10.6,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.6
+      },
+      {
+        "timeHrs": 2.25,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 10.6,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.6
+      },
+      {
+        "timeHrs": 2.5,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 11.9,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.5
+      },
+      {
+        "timeHrs": 2.75,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 10.6,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.6
+      },
+      {
+        "timeHrs": 3,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 10.6,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.6
+      },
+      {
+        "timeHrs": 3.25,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 11.3,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.5
+      },
+      {
+        "timeHrs": 3.5,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 10.6,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.6
+      },
+      {
+        "timeHrs": 3.75,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 10.6,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.6
+      },
+      {
+        "timeHrs": 4,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 10.6,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.6
+      },
+      {
+        "timeHrs": 4.25,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 16.1,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 95.8
+      },
+      {
+        "timeHrs": 4.5,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 11.3,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.4
+      },
+      {
+        "timeHrs": 4.75,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 11.3,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.5
+      },
+      {
+        "timeHrs": 5,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 20.4,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 95.3
+      },
+      {
+        "timeHrs": 5.25,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 11.3,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 95.6
+      },
+      {
+        "timeHrs": 5.5,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 11.3,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.5
+      },
+      {
+        "timeHrs": 5.75,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 14.8,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 98.8
+      },
+      {
+        "timeHrs": 6,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 15.2,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 95.9
+      },
+      {
+        "timeHrs": 6.25,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.9
+      },
+      {
+        "timeHrs": 6.5,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.8
+      },
+      {
+        "timeHrs": 6.75,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.4
+      },
+      {
+        "timeHrs": 7,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.8
+      },
+      {
+        "timeHrs": 7.25,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.9
+      },
+      {
+        "timeHrs": 7.5,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.5
+      },
+      {
+        "timeHrs": 7.75,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.6
+      }
+    ],
+    "x32": [
+      {
+        "timeHrs": 0,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 7.9
+      },
+      {
+        "timeHrs": 0.25,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.6
+      },
+      {
+        "timeHrs": 0.5,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.6
+      },
+      {
+        "timeHrs": 0.75,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.6
+      },
+      {
+        "timeHrs": 1,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.6
+      },
+      {
+        "timeHrs": 1.25,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.6
+      },
+      {
+        "timeHrs": 1.5,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.6
+      },
+      {
+        "timeHrs": 1.75,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.6
+      },
+      {
+        "timeHrs": 2,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 10.6,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.6
+      },
+      {
+        "timeHrs": 2.25,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 10.6,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.6
+      },
+      {
+        "timeHrs": 2.5,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 11.9,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.5
+      },
+      {
+        "timeHrs": 2.75,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 10.6,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.6
+      },
+      {
+        "timeHrs": 3,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 10.6,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.6
+      },
+      {
+        "timeHrs": 3.25,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 11.3,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.5
+      },
+      {
+        "timeHrs": 3.5,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 10.6,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.6
+      },
+      {
+        "timeHrs": 3.75,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 10.6,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.6
+      },
+      {
+        "timeHrs": 4,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 10.6,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.6
+      },
+      {
+        "timeHrs": 4.25,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 16.1,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 95.8
+      },
+      {
+        "timeHrs": 4.5,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 11.3,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.4
+      },
+      {
+        "timeHrs": 4.75,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 11.3,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.5
+      },
+      {
+        "timeHrs": 5,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 20.4,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 95.3
+      },
+      {
+        "timeHrs": 5.25,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 11.3,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 95.6
+      },
+      {
+        "timeHrs": 5.5,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 11.3,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.5
+      },
+      {
+        "timeHrs": 5.75,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 14.8,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 98.8
+      },
+      {
+        "timeHrs": 6,
+        "sacrumPressureMmHg": 9.7,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 15.2,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 95.9
+      },
+      {
+        "timeHrs": 6.25,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.9
+      },
+      {
+        "timeHrs": 6.5,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.9
+      },
+      {
+        "timeHrs": 6.75,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.7
+      },
+      {
+        "timeHrs": 7,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.9
+      },
+      {
+        "timeHrs": 7.25,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.9
+      },
+      {
+        "timeHrs": 7.5,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.8
+      },
+      {
+        "timeHrs": 7.75,
+        "sacrumPressureMmHg": 88,
+        "sacrumDtiRisk": 0,
+        "heelRPressureMmHg": 96,
+        "heelRDtiRisk": 0,
+        "maxZoneDtiRisk": 0,
+        "protectionScore": 99.9
+      }
+    ]
+  },
+  "placementSites": [
+    {
+      "id": 1,
+      "x": 0,
+      "z": 0.04,
+      "tier": "1-8"
+    },
+    {
+      "id": 2,
+      "x": -0.17,
+      "z": 0.04,
+      "tier": "1-8"
+    },
+    {
+      "id": 3,
+      "x": 0.17,
+      "z": 0.04,
+      "tier": "1-8"
+    },
+    {
+      "id": 4,
+      "x": 0,
+      "z": -0.44,
+      "tier": "1-8"
+    },
+    {
+      "id": 5,
+      "x": -0.12,
+      "z": 0.64,
+      "tier": "1-8"
+    },
+    {
+      "id": 6,
+      "x": 0.12,
+      "z": 0.64,
+      "tier": "1-8"
+    },
+    {
+      "id": 7,
+      "x": 0,
+      "z": -0.13,
+      "tier": "1-8"
+    },
+    {
+      "id": 8,
+      "x": 0,
+      "z": -0.78,
+      "tier": "1-8"
+    },
+    {
+      "id": 9,
+      "x": -0.12,
+      "z": 0.8,
+      "tier": "9-16"
+    },
+    {
+      "id": 10,
+      "x": 0.12,
+      "z": 0.8,
+      "tier": "9-16"
+    },
+    {
+      "id": 11,
+      "x": -0.15,
+      "z": -0.44,
+      "tier": "9-16"
+    },
+    {
+      "id": 12,
+      "x": 0.15,
+      "z": -0.44,
+      "tier": "9-16"
+    },
+    {
+      "id": 13,
+      "x": -0.12,
+      "z": 0.22,
+      "tier": "9-16"
+    },
+    {
+      "id": 14,
+      "x": 0.12,
+      "z": 0.22,
+      "tier": "9-16"
+    },
+    {
+      "id": 15,
+      "x": -0.32,
+      "z": -0.12,
+      "tier": "9-16"
+    },
+    {
+      "id": 16,
+      "x": 0.32,
+      "z": -0.12,
+      "tier": "9-16"
+    },
+    {
+      "id": 17,
+      "x": -0.22,
+      "z": 0.74,
+      "tier": "17-24"
+    },
+    {
+      "id": 18,
+      "x": 0.22,
+      "z": 0.74,
+      "tier": "17-24"
+    },
+    {
+      "id": 19,
+      "x": -0.14,
+      "z": -0.74,
+      "tier": "17-24"
+    },
+    {
+      "id": 20,
+      "x": 0.14,
+      "z": -0.74,
+      "tier": "17-24"
+    },
+    {
+      "id": 21,
+      "x": -0.28,
+      "z": -0.28,
+      "tier": "17-24"
+    },
+    {
+      "id": 22,
+      "x": 0.28,
+      "z": -0.28,
+      "tier": "17-24"
+    },
+    {
+      "id": 23,
+      "x": -0.29,
+      "z": -0.43,
+      "tier": "17-24"
+    },
+    {
+      "id": 24,
+      "x": 0.29,
+      "z": -0.43,
+      "tier": "17-24"
+    },
+    {
+      "id": 25,
+      "x": 0,
+      "z": -0.63,
+      "tier": "25-36"
+    },
+    {
+      "id": 26,
+      "x": 0,
+      "z": -0.29,
+      "tier": "25-36"
+    },
+    {
+      "id": 27,
+      "x": -0.2,
+      "z": -0.11,
+      "tier": "25-36"
+    },
+    {
+      "id": 28,
+      "x": 0.2,
+      "z": -0.11,
+      "tier": "25-36"
+    },
+    {
+      "id": 29,
+      "x": -0.3,
+      "z": 0.03,
+      "tier": "25-36"
+    },
+    {
+      "id": 30,
+      "x": 0.3,
+      "z": 0.03,
+      "tier": "25-36"
+    },
+    {
+      "id": 31,
+      "x": -0.15,
+      "z": -0.59,
+      "tier": "25-36"
+    },
+    {
+      "id": 32,
+      "x": 0.15,
+      "z": -0.59,
+      "tier": "25-36"
+    },
+    {
+      "id": 33,
+      "x": -0.14,
+      "z": -0.28,
+      "tier": "25-36"
+    },
+    {
+      "id": 34,
+      "x": 0.14,
+      "z": -0.28,
+      "tier": "25-36"
+    },
+    {
+      "id": 35,
+      "x": -0.16,
+      "z": 0.43,
+      "tier": "25-36"
+    },
+    {
+      "id": 36,
+      "x": 0.16,
+      "z": 0.43,
+      "tier": "25-36"
+    }
+  ],
+  "weightLoadSizing": [
+    {
+      "weightKg": 50,
+      "totalBodyForceN": 490.5,
+      "peakActuatorLoadN": 51.2,
+      "meanCradleLoadN": 27.5,
+      "recommendedRatedForceN": 125
+    },
+    {
+      "weightKg": 72,
+      "totalBodyForceN": 706.3,
+      "peakActuatorLoadN": 73.7,
+      "meanCradleLoadN": 39.7,
+      "recommendedRatedForceN": 150
+    },
+    {
+      "weightKg": 100,
+      "totalBodyForceN": 981,
+      "peakActuatorLoadN": 102.3,
+      "meanCradleLoadN": 55.1,
+      "recommendedRatedForceN": 225
+    },
+    {
+      "weightKg": 120,
+      "totalBodyForceN": 1177.2,
+      "peakActuatorLoadN": 122.8,
+      "meanCradleLoadN": 66.1,
+      "recommendedRatedForceN": 250
+    }
+  ]
+}
